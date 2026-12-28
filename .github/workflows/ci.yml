@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest-homeassistant-custom-component syrupy pytest-cov mypy ruff
+          pip install "meteoswiss-async@git+https://github.com/albertomontesg/meteoswiss-async.git@feat/ha-platinum-v0.2.0"
+      - name: Ruff lint
+        run: ruff check custom_components/meteoswiss tests/ scripts/
+      - name: Ruff format check
+        run: ruff format --check custom_components/meteoswiss tests/ scripts/
+      - name: Mypy strict
+        run: mypy --strict custom_components/meteoswiss
+      - name: Translation sync check
+        run: python scripts/sync_translations.py --check
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest-homeassistant-custom-component syrupy pytest-cov
+          pip install "meteoswiss-async@git+https://github.com/albertomontesg/meteoswiss-async.git@feat/ha-platinum-v0.2.0"
+      - name: Run pytest with coverage
+        run: |
+          pytest tests/ --cov=custom_components/meteoswiss --cov-report=term-missing --cov-fail-under=95
+          pytest tests/test_config_flow.py --cov=custom_components.meteoswiss.config_flow --cov-report=term-missing --cov-fail-under=100
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration

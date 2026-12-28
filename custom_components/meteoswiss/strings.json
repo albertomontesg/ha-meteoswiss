@@ -1,0 +1,420 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure MeteoSwiss location",
+        "description": "Enter a Swiss postal code (4 or 6 digits) to set up weather forecasts and natural-hazard warnings. Coordinates are used to find the nearest weather station, pollen station, and webcam.",
+        "data": {
+          "postal_code": "Swiss postal code (PLZ)",
+          "name": "[%key:common::config_flow::data::name%]",
+          "language": "[%key:common::config_flow::data::language%]",
+          "latitude": "[%key:common::config_flow::data::latitude%]",
+          "longitude": "[%key:common::config_flow::data::longitude%]"
+        },
+        "data_description": {
+          "postal_code": "Swiss 4-digit (for example, 8001) or 6-digit (800100) postal code.",
+          "name": "Optional friendly name for this location. Defaults to the MeteoSwiss postal code name.",
+          "language": "Language used for MeteoSwiss warning texts and station names.",
+          "latitude": "Latitude in decimal degrees used to rank nearby stations and webcams.",
+          "longitude": "Longitude in decimal degrees used to rank nearby stations and webcams."
+        }
+      },
+      "stations": {
+        "title": "Select optional stations and webcam",
+        "description": "Choose the nearest MeteoSwiss automatic weather station, pollen station, and webcam for live observations, or disable any source you do not need.",
+        "data": {
+          "station_code": "Automatic weather station",
+          "pollen_station_code": "Pollen station",
+          "webcam_station_id": "Webcam"
+        },
+        "data_description": {
+          "station_code": "Provides live 10-minute observations and enriches the weather entity with humidity, dew point, wind, and pressure.",
+          "pollen_station_code": "Provides official MeteoSwiss Open Government Data hourly pollen measurements.",
+          "webcam_station_id": "Provides a live MeteoSwiss webcam preview image entity."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure MeteoSwiss location",
+        "description": "Update the location name, MeteoSwiss API language, or coordinates used to rank nearby stations and webcams.",
+        "data": {
+          "postal_code": "[%key:component::meteoswiss::config::step::user::data::postal_code%]",
+          "name": "[%key:common::config_flow::data::name%]",
+          "language": "[%key:common::config_flow::data::language%]",
+          "latitude": "[%key:common::config_flow::data::latitude%]",
+          "longitude": "[%key:common::config_flow::data::longitude%]"
+        },
+        "data_description": {
+          "postal_code": "[%key:component::meteoswiss::config::step::user::data_description::postal_code%]",
+          "name": "[%key:component::meteoswiss::config::step::user::data_description::name%]",
+          "language": "[%key:component::meteoswiss::config::step::user::data_description::language%]",
+          "latitude": "[%key:component::meteoswiss::config::step::user::data_description::latitude%]",
+          "longitude": "[%key:component::meteoswiss::config::step::user::data_description::longitude%]"
+        }
+      },
+      "reconfigure_stations": {
+        "title": "Reconfigure stations and webcam",
+        "description": "Change or disable the weather station, pollen station, or webcam linked to this location. Removed devices are cleaned up automatically on reload.",
+        "data": {
+          "station_code": "[%key:component::meteoswiss::config::step::stations::data::station_code%]",
+          "pollen_station_code": "[%key:component::meteoswiss::config::step::stations::data::pollen_station_code%]",
+          "webcam_station_id": "[%key:component::meteoswiss::config::step::stations::data::webcam_station_id%]"
+        },
+        "data_description": {
+          "station_code": "[%key:component::meteoswiss::config::step::stations::data_description::station_code%]",
+          "pollen_station_code": "[%key:component::meteoswiss::config::step::stations::data_description::pollen_station_code%]",
+          "webcam_station_id": "[%key:component::meteoswiss::config::step::stations::data_description::webcam_station_id%]"
+        }
+      }
+    },
+    "error": {
+      "invalid_postal_code": "Invalid Swiss postal code. Enter a valid 4-digit or 6-digit Swiss postal code.",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "station_not_found": "The selected weather station could not be found on MeteoSwiss.",
+      "pollen_station_not_found": "The selected pollen station could not be found on MeteoSwiss.",
+      "webcam_not_found": "The selected webcam could not be found on MeteoSwiss.",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_location%]",
+      "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]",
+      "wrong_location": "The postal code does not match the configured location."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "de": "German",
+        "fr": "French",
+        "it": "Italian",
+        "en": "English"
+      }
+    },
+    "optional_station": {
+      "options": {
+        "none": "Disabled"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "weather_warning": {
+        "name": "Weather warning"
+      }
+    },
+    "image": {
+      "webcam_preview": {
+        "name": "Webcam preview"
+      }
+    },
+    "sensor": {
+      "highest_warning_level": {
+        "name": "Highest warning level",
+        "state": {
+          "none": "No warning",
+          "level_1": "Level 1 – No or minor danger",
+          "level_2": "Level 2 – Moderate danger",
+          "level_3": "Level 3 – Considerable danger",
+          "level_4": "Level 4 – High danger",
+          "level_5": "Level 5 – Very high danger"
+        }
+      },
+      "active_warnings": {
+        "name": "Active warnings"
+      },
+      "warning_wind": {
+        "name": "Wind warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_thunderstorm": {
+        "name": "Thunderstorm warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_rain": {
+        "name": "Rain warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_snow": {
+        "name": "Snow warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_slippery_roads": {
+        "name": "Slippery roads warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_frost": {
+        "name": "Frost warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_thaw": {
+        "name": "Thaw warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_heat_wave": {
+        "name": "Heat wave warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_avalanche": {
+        "name": "Avalanche warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_earthquake": {
+        "name": "Earthquake warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_forest_fire": {
+        "name": "Forest fire warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "warning_flood": {
+        "name": "Flood warning",
+        "state": {
+          "none": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::none%]",
+          "level_1": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_1%]",
+          "level_2": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_2%]",
+          "level_3": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_3%]",
+          "level_4": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_4%]",
+          "level_5": "[%key:component::meteoswiss::entity::sensor::highest_warning_level::state::level_5%]"
+        }
+      },
+      "precipitation_next_10m": {
+        "name": "Precipitation next 10 minutes"
+      },
+      "next_sunrise": {
+        "name": "Next sunrise"
+      },
+      "next_sunset": {
+        "name": "Next sunset"
+      },
+      "weather_last_update": {
+        "name": "Weather last update"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "wind_speed": {
+        "name": "Wind speed"
+      },
+      "wind_gust": {
+        "name": "Wind gust"
+      },
+      "wind_direction": {
+        "name": "Wind direction"
+      },
+      "wind_cardinal_direction": {
+        "name": "Wind cardinal direction",
+        "state": {
+          "n": "N",
+          "nne": "NNE",
+          "ne": "NE",
+          "ene": "ENE",
+          "e": "E",
+          "ese": "ESE",
+          "se": "SE",
+          "sse": "SSE",
+          "s": "S",
+          "ssw": "SSW",
+          "sw": "SW",
+          "wsw": "WSW",
+          "w": "W",
+          "wnw": "WNW",
+          "nw": "NW",
+          "nnw": "NNW"
+        }
+      },
+      "pressure_sea": {
+        "name": "Pressure (sea level, QNH)"
+      },
+      "pressure_standard": {
+        "name": "Pressure (standard, QFF)"
+      },
+      "pressure_station": {
+        "name": "Pressure (station, QFE)"
+      },
+      "precipitation": {
+        "name": "Precipitation"
+      },
+      "sunshine": {
+        "name": "Sunshine duration"
+      },
+      "global_radiation": {
+        "name": "Global radiation"
+      },
+      "snow_new": {
+        "name": "New snow"
+      },
+      "snow_total": {
+        "name": "Snow depth"
+      },
+      "station_measurement_time": {
+        "name": "Station measurement time"
+      },
+      "pollen_alder": {
+        "name": "Alder pollen"
+      },
+      "pollen_birch": {
+        "name": "Birch pollen"
+      },
+      "pollen_hazel": {
+        "name": "Hazel pollen"
+      },
+      "pollen_beech": {
+        "name": "Beech pollen"
+      },
+      "pollen_ash": {
+        "name": "Ash pollen"
+      },
+      "pollen_oak": {
+        "name": "Oak pollen"
+      },
+      "pollen_grasses": {
+        "name": "Grass pollen"
+      },
+      "pollen_measurement_time": {
+        "name": "Pollen measurement time"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Failed to connect to MeteoSwiss: {error}"
+    },
+    "timeout": {
+      "message": "Timed out while communicating with MeteoSwiss: {error}"
+    },
+    "api_error": {
+      "message": "MeteoSwiss returned an HTTP {status} error."
+    },
+    "not_found": {
+      "message": "Requested MeteoSwiss resource was not found: {resource}"
+    },
+    "invalid_response": {
+      "message": "Received an invalid response from MeteoSwiss: {error}"
+    },
+    "no_weather_data": {
+      "message": "Weather data is not currently available for this MeteoSwiss entry."
+    }
+  },
+  "issues": {
+    "station_not_found": {
+      "title": "Weather station {code} not found",
+      "description": "The MeteoSwiss automatic weather station **{name}** (`{code}`) could no longer be found by the MeteoSwiss API. Reconfigure the MeteoSwiss integration to select another nearby weather station or disable weather station observations."
+    },
+    "pollen_station_not_found": {
+      "title": "Pollen station {code} not found",
+      "description": "The MeteoSwiss pollen station **{name}** (`{code}`) could no longer be found in the MeteoSwiss Open Government Data feed. Reconfigure the MeteoSwiss integration to select another pollen station or disable pollen observations."
+    },
+    "webcam_not_found": {
+      "title": "Webcam {code} not found",
+      "description": "The MeteoSwiss webcam **{name}** (`{code}`) could no longer be found in the MeteoSwiss webcam catalog. Reconfigure the MeteoSwiss integration to select another webcam or disable webcam previews."
+    }
+  },
+  "services": {
+    "get_warnings": {
+      "name": "Get warnings",
+      "description": "Return all active MeteoSwiss natural-hazard warnings for a configured location.",
+      "fields": {
+        "config_entry_id": {
+          "name": "MeteoSwiss location",
+          "description": "The configured MeteoSwiss location entry to query."
+        },
+        "include_outlook": {
+          "name": "Include outlook warnings",
+          "description": "Whether to include preliminary outlook warnings in addition to active warnings."
+        }
+      }
+    },
+    "get_precipitation_forecast": {
+      "name": "Get precipitation forecast",
+      "description": "Return the high-resolution 10-minute and hourly MeteoSwiss precipitation forecast series for a configured location.",
+      "fields": {
+        "config_entry_id": {
+          "name": "MeteoSwiss location",
+          "description": "The configured MeteoSwiss location entry to query."
+        }
+      }
+    }
+  }
+}

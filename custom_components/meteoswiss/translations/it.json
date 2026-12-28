@@ -1,0 +1,420 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura località MeteoSvizzera",
+        "description": "Inserisci un codice postale svizzero (4 o 6 cifre) per configurare le previsioni meteorologiche e le allerte di pericoli naturali. Le coordinate vengono utilizzate per trovare la stazione meteo, la stazione pollinica e la webcam più vicine.",
+        "data": {
+          "postal_code": "Codice postale svizzero (NPA)",
+          "name": "Nome",
+          "language": "Lingua",
+          "latitude": "Latitudine",
+          "longitude": "Longitudine"
+        },
+        "data_description": {
+          "postal_code": "Codice postale svizzero a 4 cifre (ad esempio 8001) o a 6 cifre (800100).",
+          "name": "Nome personalizzato facoltativo per questa località. Per impostazione predefinita viene utilizzato il nome della località MeteoSvizzera.",
+          "language": "Lingua utilizzata per i testi delle allerte e i nomi delle stazioni MeteoSvizzera.",
+          "latitude": "Latitudine in gradi decimali utilizzata per ordinare le stazioni e le webcam vicine.",
+          "longitude": "Longitudine in gradi decimali utilizzata per ordinare le stazioni e le webcam vicine."
+        }
+      },
+      "stations": {
+        "title": "Seleziona stazioni e webcam facoltative",
+        "description": "Scegli la stazione meteo automatica, la stazione pollinica e la webcam MeteoSvizzera più vicine per le misurazioni in tempo reale, oppure disattiva le sorgenti che non ti servono.",
+        "data": {
+          "station_code": "Stazione meteo automatica",
+          "pollen_station_code": "Stazione pollinica",
+          "webcam_station_id": "Webcam"
+        },
+        "data_description": {
+          "station_code": "Fornisce misurazioni in tempo reale ogni 10 minuti e arricchisce l'entità meteo con umidità, punto di rugiada, vento e pressione.",
+          "pollen_station_code": "Fornisce le misurazioni polliniche orarie ufficiali dagli Open Government Data di MeteoSvizzera.",
+          "webcam_station_id": "Fornisce un'entità immagine con l'anteprima in tempo reale di una webcam MeteoSvizzera."
+        }
+      },
+      "reconfigure": {
+        "title": "Riconfigura località MeteoSvizzera",
+        "description": "Aggiorna il nome della località, la lingua dell'API MeteoSvizzera o le coordinate utilizzate per ordinare le stazioni e le webcam vicine.",
+        "data": {
+          "postal_code": "Codice postale svizzero (NPA)",
+          "name": "Nome",
+          "language": "Lingua",
+          "latitude": "Latitudine",
+          "longitude": "Longitudine"
+        },
+        "data_description": {
+          "postal_code": "Codice postale svizzero a 4 cifre (ad esempio 8001) o a 6 cifre (800100).",
+          "name": "Nome personalizzato facoltativo per questa località. Per impostazione predefinita viene utilizzato il nome della località MeteoSvizzera.",
+          "language": "Lingua utilizzata per i testi delle allerte e i nomi delle stazioni MeteoSvizzera.",
+          "latitude": "Latitudine in gradi decimali utilizzata per ordinare le stazioni e le webcam vicine.",
+          "longitude": "Longitudine in gradi decimali utilizzata per ordinare le stazioni e le webcam vicine."
+        }
+      },
+      "reconfigure_stations": {
+        "title": "Riconfigura stazioni e webcam",
+        "description": "Modifica o disattiva la stazione meteo, la stazione pollinica o la webcam collegata a questa località. I dispositivi rimossi vengono eliminati automaticamente al ricaricamento.",
+        "data": {
+          "station_code": "Stazione meteo automatica",
+          "pollen_station_code": "Stazione pollinica",
+          "webcam_station_id": "Webcam"
+        },
+        "data_description": {
+          "station_code": "Fornisce misurazioni in tempo reale ogni 10 minuti e arricchisce l'entità meteo con umidità, punto di rugiada, vento e pressione.",
+          "pollen_station_code": "Fornisce le misurazioni polliniche orarie ufficiali dagli Open Government Data di MeteoSvizzera.",
+          "webcam_station_id": "Fornisce un'entità immagine con l'anteprima in tempo reale di una webcam MeteoSvizzera."
+        }
+      }
+    },
+    "error": {
+      "invalid_postal_code": "Codice postale svizzero non valido. Inserisci un NPA svizzero valido a 4 o 6 cifre.",
+      "cannot_connect": "Connessione non riuscita",
+      "station_not_found": "La stazione meteo selezionata non è stata trovata su MeteoSvizzera.",
+      "pollen_station_not_found": "La stazione pollinica selezionata non è stata trovata su MeteoSvizzera.",
+      "webcam_not_found": "La webcam selezionata non è stata trovata su MeteoSvizzera.",
+      "unknown": "Errore imprevisto"
+    },
+    "abort": {
+      "already_configured": "La località è già configurata",
+      "reconfigure_successful": "Riconfigurazione completata con successo",
+      "wrong_location": "Il codice postale non corrisponde alla località configurata."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "de": "Tedesco",
+        "fr": "Francese",
+        "it": "Italiano",
+        "en": "Inglese"
+      }
+    },
+    "optional_station": {
+      "options": {
+        "none": "Disattivato"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "weather_warning": {
+        "name": "Allerta meteo"
+      }
+    },
+    "image": {
+      "webcam_preview": {
+        "name": "Anteprima webcam"
+      }
+    },
+    "sensor": {
+      "highest_warning_level": {
+        "name": "Grado di pericolo massimo",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "active_warnings": {
+        "name": "Allerte attive"
+      },
+      "warning_wind": {
+        "name": "Allerta vento",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_thunderstorm": {
+        "name": "Allerta temporali",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_rain": {
+        "name": "Allerta pioggia",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_snow": {
+        "name": "Allerta neve",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_slippery_roads": {
+        "name": "Allerta fondo stradale sdrucciolevole",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_frost": {
+        "name": "Allerta gelo",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_thaw": {
+        "name": "Allerta disgelo",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_heat_wave": {
+        "name": "Allerta canicola",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_avalanche": {
+        "name": "Allerta valanghe",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_earthquake": {
+        "name": "Allerta terremoto",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_forest_fire": {
+        "name": "Allerta incendio di boschi",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "warning_flood": {
+        "name": "Allerta piene",
+        "state": {
+          "none": "Nessun pericolo",
+          "level_1": "Grado 1 – Pericolo nullo o debole",
+          "level_2": "Grado 2 – Pericolo moderato",
+          "level_3": "Grado 3 – Pericolo marcato",
+          "level_4": "Grado 4 – Pericolo forte",
+          "level_5": "Grado 5 – Pericolo molto forte"
+        }
+      },
+      "precipitation_next_10m": {
+        "name": "Precipitazioni prossimi 10 minuti"
+      },
+      "next_sunrise": {
+        "name": "Prossima alba"
+      },
+      "next_sunset": {
+        "name": "Prossimo tramonto"
+      },
+      "weather_last_update": {
+        "name": "Ultimo aggiornamento meteo"
+      },
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "dew_point": {
+        "name": "Punto di rugiada"
+      },
+      "humidity": {
+        "name": "Umidità"
+      },
+      "wind_speed": {
+        "name": "Velocità del vento"
+      },
+      "wind_gust": {
+        "name": "Raffiche di vento"
+      },
+      "wind_direction": {
+        "name": "Direzione del vento"
+      },
+      "wind_cardinal_direction": {
+        "name": "Direzione cardinale del vento",
+        "state": {
+          "n": "N",
+          "nne": "NNE",
+          "ne": "NE",
+          "ene": "ENE",
+          "e": "E",
+          "ese": "ESE",
+          "se": "SE",
+          "sse": "SSE",
+          "s": "S",
+          "ssw": "SSO",
+          "sw": "SO",
+          "wsw": "OSO",
+          "w": "O",
+          "wnw": "ONO",
+          "nw": "NO",
+          "nnw": "NNO"
+        }
+      },
+      "pressure_sea": {
+        "name": "Pressione atmosferica (QNH)"
+      },
+      "pressure_standard": {
+        "name": "Pressione atmosferica (QFF)"
+      },
+      "pressure_station": {
+        "name": "Pressione alla stazione (QFE)"
+      },
+      "precipitation": {
+        "name": "Precipitazioni"
+      },
+      "sunshine": {
+        "name": "Durata del soleggiamento"
+      },
+      "global_radiation": {
+        "name": "Radiazione globale"
+      },
+      "snow_new": {
+        "name": "Neve fresca"
+      },
+      "snow_total": {
+        "name": "Altezza della neve"
+      },
+      "station_measurement_time": {
+        "name": "Ora di misurazione della stazione"
+      },
+      "pollen_alder": {
+        "name": "Polline di ontano"
+      },
+      "pollen_birch": {
+        "name": "Polline di betulla"
+      },
+      "pollen_hazel": {
+        "name": "Polline di nocciolo"
+      },
+      "pollen_beech": {
+        "name": "Polline di faggio"
+      },
+      "pollen_ash": {
+        "name": "Polline di frassino"
+      },
+      "pollen_oak": {
+        "name": "Polline di quercia"
+      },
+      "pollen_grasses": {
+        "name": "Polline di graminacee"
+      },
+      "pollen_measurement_time": {
+        "name": "Ora di misurazione pollinica"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossibile connettersi a MeteoSvizzera: {error}"
+    },
+    "timeout": {
+      "message": "Timeout durante la comunicazione con MeteoSvizzera: {error}"
+    },
+    "api_error": {
+      "message": "MeteoSvizzera ha restituito un errore HTTP {status}."
+    },
+    "not_found": {
+      "message": "La risorsa MeteoSvizzera richiesta non è stata trovata: {resource}"
+    },
+    "invalid_response": {
+      "message": "Risposta non valida ricevuta da MeteoSvizzera: {error}"
+    },
+    "no_weather_data": {
+      "message": "Nessun dato meteorologico è attualmente disponibile per questa voce MeteoSvizzera."
+    }
+  },
+  "issues": {
+    "station_not_found": {
+      "title": "Stazione meteo {code} non trovata",
+      "description": "La stazione meteo automatica MeteoSvizzera **{name}** (`{code}`) non è più disponibile tramite l'API MeteoSvizzera. Riconfigura l'integrazione MeteoSvizzera per selezionare un'altra stazione meteo vicina o disattivare le misurazioni della stazione."
+    },
+    "pollen_station_not_found": {
+      "title": "Stazione pollinica {code} non trovata",
+      "description": "La stazione pollinica MeteoSvizzera **{name}** (`{code}`) non è più disponibile negli Open Government Data di MeteoSvizzera. Riconfigura l'integrazione MeteoSvizzera per selezionare un'altra stazione pollinica o disattivare le misurazioni polliniche."
+    },
+    "webcam_not_found": {
+      "title": "Webcam {code} non trovata",
+      "description": "La webcam MeteoSvizzera **{name}** (`{code}`) non è più disponibile nel catalogo webcam di MeteoSvizzera. Riconfigura l'integrazione MeteoSvizzera per selezionare un'altra webcam o disattivare le anteprime webcam."
+    }
+  },
+  "services": {
+    "get_warnings": {
+      "name": "Ottieni allerte",
+      "description": "Restituisce tutte le allerte di pericoli naturali MeteoSvizzera attive per una località configurata.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Località MeteoSvizzera",
+          "description": "La voce della località MeteoSvizzera configurata da interrogare."
+        },
+        "include_outlook": {
+          "name": "Includi preallerte",
+          "description": "Indica se includere le preallerte preliminari oltre alle allerte attive."
+        }
+      }
+    },
+    "get_precipitation_forecast": {
+      "name": "Ottieni previsioni delle precipitazioni",
+      "description": "Restituisce le serie di previsioni delle precipitazioni MeteoSvizzera ad alta risoluzione ogni 10 minuti e orarie per una località configurata.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Località MeteoSvizzera",
+          "description": "La voce della località MeteoSvizzera configurata da interrogare."
+        }
+      }
+    }
+  }
+}

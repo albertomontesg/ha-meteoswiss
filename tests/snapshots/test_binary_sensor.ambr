@@ -1,0 +1,163 @@
+# serializer version: 1
+# name: test_binary_sensor_avalanche_link_only_warning_snapshot[binary_sensor.zurich_weather_warning-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': <ANY>,
+    'device_class': None,
+    'device_id': <ANY>,
+    'disabled_by': None,
+    'domain': 'binary_sensor',
+    'entity_category': None,
+    'entity_id': 'binary_sensor.zurich_weather_warning',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Weather warning',
+    'options': dict({
+    }),
+    'original_device_class': <BinarySensorDeviceClass.SAFETY: 'safety'>,
+    'original_icon': None,
+    'original_name': 'Weather warning',
+    'platform': 'meteoswiss',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'weather_warning',
+    'unique_id': '800100_weather_warning',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_binary_sensor_avalanche_link_only_warning_snapshot[binary_sensor.zurich_weather_warning-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'active_warnings_count': 1,
+      <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'safety',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Zürich Weather warning',
+      'highest_level': 'level_2',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.zurich_weather_warning',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
+  })
+# ---
+# name: test_binary_sensor_no_warnings_snapshot[binary_sensor.zurich_weather_warning-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': <ANY>,
+    'device_class': None,
+    'device_id': <ANY>,
+    'disabled_by': None,
+    'domain': 'binary_sensor',
+    'entity_category': None,
+    'entity_id': 'binary_sensor.zurich_weather_warning',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Weather warning',
+    'options': dict({
+    }),
+    'original_device_class': <BinarySensorDeviceClass.SAFETY: 'safety'>,
+    'original_icon': None,
+    'original_name': 'Weather warning',
+    'platform': 'meteoswiss',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'weather_warning',
+    'unique_id': '800100_weather_warning',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_binary_sensor_no_warnings_snapshot[binary_sensor.zurich_weather_warning-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'active_warnings_count': 0,
+      <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'safety',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Zürich Weather warning',
+      'highest_level': 'none',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.zurich_weather_warning',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_binary_sensor_warnings_active_snapshot[binary_sensor.zurich_weather_warning-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': <ANY>,
+    'device_class': None,
+    'device_id': <ANY>,
+    'disabled_by': None,
+    'domain': 'binary_sensor',
+    'entity_category': None,
+    'entity_id': 'binary_sensor.zurich_weather_warning',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Weather warning',
+    'options': dict({
+    }),
+    'original_device_class': <BinarySensorDeviceClass.SAFETY: 'safety'>,
+    'original_icon': None,
+    'original_name': 'Weather warning',
+    'platform': 'meteoswiss',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'weather_warning',
+    'unique_id': '800100_weather_warning',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_binary_sensor_warnings_active_snapshot[binary_sensor.zurich_weather_warning-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'active_warnings_count': 2,
+      <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'safety',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Zürich Weather warning',
+      'highest_level': 'level_3',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.zurich_weather_warning',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
+  })
+# ---

@@ -1,0 +1,20 @@
+get_warnings:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: meteoswiss
+    include_outlook:
+      required: false
+      default: true
+      selector:
+        boolean:
+
+get_precipitation_forecast:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: meteoswiss

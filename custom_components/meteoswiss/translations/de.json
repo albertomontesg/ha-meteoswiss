@@ -1,0 +1,420 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MeteoSchweiz-Standort konfigurieren",
+        "description": "Geben Sie eine Schweizer Postleitzahl (4- oder 6-stellig) ein, um Wetterprognosen und Naturgefahrenwarnungen einzurichten. Die Koordinaten werden verwendet, um die nächstgelegene Wetterstation, Pollenstation und Webcam zu finden.",
+        "data": {
+          "postal_code": "Schweizer Postleitzahl (PLZ)",
+          "name": "Name",
+          "language": "Sprache",
+          "latitude": "Breitengrad",
+          "longitude": "Längengrad"
+        },
+        "data_description": {
+          "postal_code": "4-stellige (z. B. 8001) oder 6-stellige (800100) Schweizer Postleitzahl.",
+          "name": "Optionaler Anzeigename für diesen Standort. Standardmässig wird der MeteoSchweiz-Ortsname verwendet.",
+          "language": "Sprache für Warntexte und Stationsnamen von MeteoSchweiz.",
+          "latitude": "Breitengrad in Dezimalgrad zur Berechnung der nächstgelegenen Stationen und Webcams.",
+          "longitude": "Längengrad in Dezimalgrad zur Berechnung der nächstgelegenen Stationen und Webcams."
+        }
+      },
+      "stations": {
+        "title": "Optionale Stationen und Webcam auswählen",
+        "description": "Wählen Sie die nächstgelegene automatische Wetterstation, Pollenstation und Webcam von MeteoSchweiz für Live-Messwerte aus, oder deaktivieren Sie nicht benötigte Datenquellen.",
+        "data": {
+          "station_code": "Automatische Wetterstation",
+          "pollen_station_code": "Pollenstation",
+          "webcam_station_id": "Webcam"
+        },
+        "data_description": {
+          "station_code": "Liefert aktuelle 10-Minuten-Messwerte und ergänzt die Wetter-Entität um Luftfeuchtigkeit, Taupunkt, Wind und Luftdruck.",
+          "pollen_station_code": "Liefert offizielle stündliche Pollenmessungen aus den Open Government Data von MeteoSchweiz.",
+          "webcam_station_id": "Liefert ein aktuelles MeteoSchweiz-Webcam-Vorschaubild als Bild-Entität."
+        }
+      },
+      "reconfigure": {
+        "title": "MeteoSchweiz-Standort neu konfigurieren",
+        "description": "Aktualisieren Sie den Standortnamen, die MeteoSchweiz-API-Sprache oder die Koordinaten für die Suche nach nahen Stationen und Webcams.",
+        "data": {
+          "postal_code": "Schweizer Postleitzahl (PLZ)",
+          "name": "Name",
+          "language": "Sprache",
+          "latitude": "Breitengrad",
+          "longitude": "Längengrad"
+        },
+        "data_description": {
+          "postal_code": "4-stellige (z. B. 8001) oder 6-stellige (800100) Schweizer Postleitzahl.",
+          "name": "Optionaler Anzeigename für diesen Standort. Standardmässig wird der MeteoSchweiz-Ortsname verwendet.",
+          "language": "Sprache für Warntexte und Stationsnamen von MeteoSchweiz.",
+          "latitude": "Breitengrad in Dezimalgrad zur Berechnung der nächstgelegenen Stationen und Webcams.",
+          "longitude": "Längengrad in Dezimalgrad zur Berechnung der nächstgelegenen Stationen und Webcams."
+        }
+      },
+      "reconfigure_stations": {
+        "title": "Stationen und Webcam neu konfigurieren",
+        "description": "Ändern oder deaktivieren Sie die mit diesem Standort verknüpfte Wetterstation, Pollenstation oder Webcam. Entfernte Geräte werden beim Neuladen automatisch bereinigt.",
+        "data": {
+          "station_code": "Automatische Wetterstation",
+          "pollen_station_code": "Pollenstation",
+          "webcam_station_id": "Webcam"
+        },
+        "data_description": {
+          "station_code": "Liefert aktuelle 10-Minuten-Messwerte und ergänzt die Wetter-Entität um Luftfeuchtigkeit, Taupunkt, Wind und Luftdruck.",
+          "pollen_station_code": "Liefert offizielle stündliche Pollenmessungen aus den Open Government Data von MeteoSchweiz.",
+          "webcam_station_id": "Liefert ein aktuelles MeteoSchweiz-Webcam-Vorschaubild als Bild-Entität."
+        }
+      }
+    },
+    "error": {
+      "invalid_postal_code": "Ungültige Schweizer Postleitzahl. Geben Sie eine gültige 4-stellige oder 6-stellige Schweizer PLZ ein.",
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "station_not_found": "Die ausgewählte Wetterstation konnte bei MeteoSchweiz nicht gefunden werden.",
+      "pollen_station_not_found": "Die ausgewählte Pollenstation konnte bei MeteoSchweiz nicht gefunden werden.",
+      "webcam_not_found": "Die ausgewählte Webcam konnte bei MeteoSchweiz nicht gefunden werden.",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Standort ist bereits konfiguriert",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
+      "wrong_location": "Die Postleitzahl stimmt nicht mit dem konfigurierten Standort überein."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "de": "Deutsch",
+        "fr": "Französisch",
+        "it": "Italienisch",
+        "en": "Englisch"
+      }
+    },
+    "optional_station": {
+      "options": {
+        "none": "Deaktiviert"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "weather_warning": {
+        "name": "Wetterwarnung"
+      }
+    },
+    "image": {
+      "webcam_preview": {
+        "name": "Webcam-Vorschau"
+      }
+    },
+    "sensor": {
+      "highest_warning_level": {
+        "name": "Höchste Gefahrenstufe",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "active_warnings": {
+        "name": "Aktive Warnungen"
+      },
+      "warning_wind": {
+        "name": "Windwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_thunderstorm": {
+        "name": "Gewitterwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_rain": {
+        "name": "Regenwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_snow": {
+        "name": "Schneewarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_slippery_roads": {
+        "name": "Strassenglättewarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_frost": {
+        "name": "Frostwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_thaw": {
+        "name": "Tauwetterwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_heat_wave": {
+        "name": "Hitzewarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_avalanche": {
+        "name": "Lawinenwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_earthquake": {
+        "name": "Erdbebenwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_forest_fire": {
+        "name": "Waldbrandwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "warning_flood": {
+        "name": "Hochwasserwarnung",
+        "state": {
+          "none": "Keine Warnung",
+          "level_1": "Stufe 1 – Keine oder geringe Gefahr",
+          "level_2": "Stufe 2 – Mässige Gefahr",
+          "level_3": "Stufe 3 – Erhebliche Gefahr",
+          "level_4": "Stufe 4 – Grosse Gefahr",
+          "level_5": "Stufe 5 – Sehr grosse Gefahr"
+        }
+      },
+      "precipitation_next_10m": {
+        "name": "Niederschlag nächste 10 Minuten"
+      },
+      "next_sunrise": {
+        "name": "Nächster Sonnenaufgang"
+      },
+      "next_sunset": {
+        "name": "Nächster Sonnenuntergang"
+      },
+      "weather_last_update": {
+        "name": "Letzte Wetteraktualisierung"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "dew_point": {
+        "name": "Taupunkt"
+      },
+      "humidity": {
+        "name": "Luftfeuchtigkeit"
+      },
+      "wind_speed": {
+        "name": "Windgeschwindigkeit"
+      },
+      "wind_gust": {
+        "name": "Windböen"
+      },
+      "wind_direction": {
+        "name": "Windrichtung"
+      },
+      "wind_cardinal_direction": {
+        "name": "Windrichtung (Himmelsrichtung)",
+        "state": {
+          "n": "N",
+          "nne": "NNO",
+          "ne": "NO",
+          "ene": "ONO",
+          "e": "O",
+          "ese": "OSO",
+          "se": "SO",
+          "sse": "SSO",
+          "s": "S",
+          "ssw": "SSW",
+          "sw": "SW",
+          "wsw": "WSW",
+          "w": "W",
+          "wnw": "WNW",
+          "nw": "NW",
+          "nnw": "NNW"
+        }
+      },
+      "pressure_sea": {
+        "name": "Luftdruck (QNH)"
+      },
+      "pressure_standard": {
+        "name": "Luftdruck (QFF)"
+      },
+      "pressure_station": {
+        "name": "Luftdruck (Station, QFE)"
+      },
+      "precipitation": {
+        "name": "Niederschlag"
+      },
+      "sunshine": {
+        "name": "Sonnenscheindauer"
+      },
+      "global_radiation": {
+        "name": "Globalstrahlung"
+      },
+      "snow_new": {
+        "name": "Neuschnee"
+      },
+      "snow_total": {
+        "name": "Schneehöhe"
+      },
+      "station_measurement_time": {
+        "name": "Messzeitpunkt der Station"
+      },
+      "pollen_alder": {
+        "name": "Erlenpollen"
+      },
+      "pollen_birch": {
+        "name": "Birkenpollen"
+      },
+      "pollen_hazel": {
+        "name": "Haselpollen"
+      },
+      "pollen_beech": {
+        "name": "Buchenpollen"
+      },
+      "pollen_ash": {
+        "name": "Eschenpollen"
+      },
+      "pollen_oak": {
+        "name": "Eichenpollen"
+      },
+      "pollen_grasses": {
+        "name": "Gräserpollen"
+      },
+      "pollen_measurement_time": {
+        "name": "Messzeitpunkt der Pollenstation"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Verbindung zu MeteoSchweiz fehlgeschlagen: {error}"
+    },
+    "timeout": {
+      "message": "Zeitüberschreitung bei der Kommunikation mit MeteoSchweiz: {error}"
+    },
+    "api_error": {
+      "message": "MeteoSchweiz hat einen HTTP-Fehler {status} zurückgegeben."
+    },
+    "not_found": {
+      "message": "Die angeforderte MeteoSchweiz-Ressource wurde nicht gefunden: {resource}"
+    },
+    "invalid_response": {
+      "message": "Ungültige Antwort von MeteoSchweiz erhalten: {error}"
+    },
+    "no_weather_data": {
+      "message": "Für diesen MeteoSchweiz-Eintrag sind derzeit keine Wetterdaten verfügbar."
+    }
+  },
+  "issues": {
+    "station_not_found": {
+      "title": "Wetterstation {code} nicht gefunden",
+      "description": "Die automatische MeteoSchweiz-Wetterstation **{name}** (`{code}`) konnte von der MeteoSchweiz-API nicht mehr gefunden werden. Konfigurieren Sie die MeteoSchweiz-Integration neu, um eine andere nahegelegene Wetterstation auszuwählen oder Stationsmessungen zu deaktivieren."
+    },
+    "pollen_station_not_found": {
+      "title": "Pollenstation {code} nicht gefunden",
+      "description": "Die MeteoSchweiz-Pollenstation **{name}** (`{code}`) konnte in den Open Government Data von MeteoSchweiz nicht mehr gefunden werden. Konfigurieren Sie die MeteoSchweiz-Integration neu, um eine andere Pollenstation auszuwählen oder Pollenmessungen zu deaktivieren."
+    },
+    "webcam_not_found": {
+      "title": "Webcam {code} nicht gefunden",
+      "description": "Die MeteoSchweiz-Webcam **{name}** (`{code}`) konnte im MeteoSchweiz-Webcam-Katalog nicht mehr gefunden werden. Konfigurieren Sie die MeteoSchweiz-Integration neu, um eine andere Webcam auszuwählen oder Webcam-Vorschaubilder zu deaktivieren."
+    }
+  },
+  "services": {
+    "get_warnings": {
+      "name": "Warnungen abrufen",
+      "description": "Gibt alle aktiven Naturgefahrenwarnungen von MeteoSchweiz für einen konfigurierten Standort zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "MeteoSchweiz-Standort",
+          "description": "Der konfigurierte MeteoSchweiz-Standorteintrag, der abgefragt werden soll."
+        },
+        "include_outlook": {
+          "name": "Vorwarnungen einbeziehen",
+          "description": "Gibt an, ob zusätzlich zu aktiven Warnungen auch vorläufige Ausblicke (Vorwarnungen) enthalten sein sollen."
+        }
+      }
+    },
+    "get_precipitation_forecast": {
+      "name": "Niederschlagsprognose abrufen",
+      "description": "Gibt die hochauflösende 10-Minuten- und stündliche Niederschlagsprognose von MeteoSchweiz für einen konfigurierten Standort zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "MeteoSchweiz-Standort",
+          "description": "Der konfigurierte MeteoSchweiz-Standorteintrag, der abgefragt werden soll."
+        }
+      }
+    }
+  }
+}

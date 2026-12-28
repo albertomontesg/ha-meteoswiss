@@ -1,0 +1,20 @@
+{
+  "SMA": {
+    "dewPoint": -6.2,
+    "globalStrahlung": 145,
+    "humidity": 82,
+    "precipitation": 1.4,
+    "pressureSea": 1018.4,
+    "pressureStandard": 1017.8,
+    "pressureStation": 944.2,
+    "snowNew": 14,
+    "snowTotal": 62,
+    "stationId": "SMA",
+    "sunshine": 4,
+    "temperature": -3.5,
+    "time": 1798478400000,
+    "windDirection": 315,
+    "windGust": 41.2,
+    "windSpeed": 24.5
+  }
+}

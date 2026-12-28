@@ -1,0 +1,168 @@
+# serializer version: 1
+# name: test_weather_entity_full_with_station_enrichment_and_snapshot[weather.zurich-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': <ANY>,
+    'device_class': None,
+    'device_id': <ANY>,
+    'disabled_by': None,
+    'domain': 'weather',
+    'entity_category': None,
+    'entity_id': 'weather.zurich',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': None,
+    'platform': 'meteoswiss',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': <WeatherEntityFeature: 3>,
+    'translation_key': None,
+    'unique_id': '800100_weather',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_weather_entity_full_with_station_enrichment_and_snapshot[weather.zurich-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
+      <WeatherEntityStateAttribute.DEW_POINT: 'dew_point'>: 5.4,
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Zürich',
+      <WeatherEntityStateAttribute.HUMIDITY: 'humidity'>: 81,
+      <WeatherEntityStateAttribute.PRECIPITATION_UNIT: 'precipitation_unit'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+      <WeatherEntityStateAttribute.PRESSURE: 'pressure'>: 1023.9,
+      <WeatherEntityStateAttribute.PRESSURE_UNIT: 'pressure_unit'>: <UnitOfPressure.HPA: 'hPa'>,
+      <EntityStateAttribute.SUPPORTED_FEATURES: 'supported_features'>: <WeatherEntityFeature: 3>,
+      <WeatherEntityStateAttribute.TEMPERATURE: 'temperature'>: 9.2,
+      <WeatherEntityStateAttribute.TEMPERATURE_UNIT: 'temperature_unit'>: <UnitOfTemperature.CELSIUS: '°C'>,
+      <WeatherEntityStateAttribute.VISIBILITY_UNIT: 'visibility_unit'>: <UnitOfLength.KILOMETERS: 'km'>,
+      <WeatherEntityStateAttribute.WIND_BEARING: 'wind_bearing'>: 244,
+      <WeatherEntityStateAttribute.WIND_GUST_SPEED: 'wind_gust_speed'>: 34.6,
+      <WeatherEntityStateAttribute.WIND_SPEED: 'wind_speed'>: 18.4,
+      <WeatherEntityStateAttribute.WIND_SPEED_UNIT: 'wind_speed_unit'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'weather.zurich',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'clear-night',
+  })
+# ---
+# name: test_weather_get_forecasts_daily_and_hourly_snapshots[daily_forecast]
+  dict({
+    'weather.zurich': dict({
+      'forecast': list([
+        dict({
+          'condition': 'rainy',
+          'datetime': '2026-12-28T00:00:00+00:00',
+          'precipitation': 0.6,
+          'temperature': 10.0,
+          'templow': 6.0,
+        }),
+        dict({
+          'condition': 'cloudy',
+          'datetime': '2026-12-29T00:00:00+00:00',
+          'precipitation': 1.2,
+          'temperature': 7.0,
+          'templow': 2.0,
+        }),
+        dict({
+          'condition': 'partlycloudy',
+          'datetime': '2026-12-30T00:00:00+00:00',
+          'precipitation': 0.0,
+          'temperature': 5.0,
+          'templow': -1.0,
+        }),
+      ]),
+    }),
+  })
+# ---
+# name: test_weather_get_forecasts_daily_and_hourly_snapshots[hourly_forecast]
+  dict({
+    'weather.zurich': dict({
+      'forecast': list([
+        dict({
+          'condition': 'cloudy',
+          'datetime': '2026-12-28T12:00:00+00:00',
+          'precipitation': 0.6,
+          'precipitation_probability': 20,
+          'temperature': 6.0,
+          'templow': 5.5,
+          'wind_bearing': 240,
+          'wind_gust_speed': 23.8,
+          'wind_speed': 10.9,
+        }),
+        dict({
+          'condition': 'cloudy',
+          'datetime': '2026-12-28T13:00:00+00:00',
+          'precipitation': 1.2,
+          'precipitation_probability': 20,
+          'temperature': 6.3,
+          'templow': 5.8,
+          'wind_bearing': 240,
+          'wind_gust_speed': 26.2,
+          'wind_speed': 12.1,
+        }),
+        dict({
+          'condition': 'cloudy',
+          'datetime': '2026-12-28T14:00:00+00:00',
+          'precipitation': 0.5,
+          'precipitation_probability': 20,
+          'temperature': 6.8,
+          'templow': 6.2,
+          'wind_bearing': 240,
+          'wind_gust_speed': 23.7,
+          'wind_speed': 12.2,
+        }),
+        dict({
+          'condition': 'rainy',
+          'datetime': '2026-12-28T15:00:00+00:00',
+          'precipitation': 1.0,
+          'precipitation_probability': 80,
+          'temperature': 7.4,
+          'templow': 6.8,
+          'wind_bearing': 217,
+          'wind_gust_speed': 25.3,
+          'wind_speed': 12.5,
+        }),
+        dict({
+          'condition': 'rainy',
+          'datetime': '2026-12-28T16:00:00+00:00',
+          'precipitation': 0.0,
+          'precipitation_probability': 80,
+          'temperature': 7.6,
+          'templow': 7.0,
+          'wind_bearing': 217,
+          'wind_gust_speed': 20.1,
+          'wind_speed': 9.8,
+        }),
+        dict({
+          'condition': 'rainy',
+          'datetime': '2026-12-28T17:00:00+00:00',
+          'precipitation': 0.2,
+          'precipitation_probability': 80,
+          'temperature': 6.9,
+          'templow': 6.4,
+          'wind_bearing': 217,
+          'wind_gust_speed': 18.4,
+          'wind_speed': 8.4,
+        }),
+      ]),
+    }),
+  })
+# ---

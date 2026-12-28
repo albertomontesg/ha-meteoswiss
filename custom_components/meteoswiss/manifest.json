@@ -1,0 +1,15 @@
+{
+  "domain": "meteoswiss",
+  "name": "MeteoSwiss",
+  "codeowners": ["@albertomontesg"],
+  "config_flow": true,
+  "documentation": "https://github.com/albertomontesg/ha-meteoswiss",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/albertomontesg/ha-meteoswiss/issues",
+  "quality_scale": "platinum",
+  "requirements": [
+    "meteoswiss-async@git+https://github.com/albertomontesg/meteoswiss-async.git@feat/ha-platinum-v0.2.0"
+  ],
+  "version": "0.1.0"
+}

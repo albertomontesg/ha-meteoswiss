@@ -1,0 +1,123 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "weather_warning": {
+        "default": "mdi:weather-cloudy-alert",
+        "state": {
+          "off": "mdi:shield-check-outline",
+          "on": "mdi:alert"
+        }
+      }
+    },
+    "image": {
+      "webcam_preview": {
+        "default": "mdi:webcam"
+      }
+    },
+    "sensor": {
+      "highest_warning_level": {
+        "default": "mdi:alert-circle-outline",
+        "state": {
+          "none": "mdi:check-circle-outline",
+          "level_1": "mdi:information-outline",
+          "level_2": "mdi:alert-outline",
+          "level_3": "mdi:alert",
+          "level_4": "mdi:alert-octagon-outline",
+          "level_5": "mdi:alert-octagon"
+        }
+      },
+      "active_warnings": {
+        "default": "mdi:alert-box-outline"
+      },
+      "warning_wind": {
+        "default": "mdi:weather-windy"
+      },
+      "warning_thunderstorm": {
+        "default": "mdi:weather-lightning-rainy"
+      },
+      "warning_rain": {
+        "default": "mdi:weather-pouring"
+      },
+      "warning_snow": {
+        "default": "mdi:weather-snowy-heavy"
+      },
+      "warning_slippery_roads": {
+        "default": "mdi:snowflake-alert"
+      },
+      "warning_frost": {
+        "default": "mdi:snowflake"
+      },
+      "warning_thaw": {
+        "default": "mdi:weather-snowy-rainy"
+      },
+      "warning_heat_wave": {
+        "default": "mdi:thermometer-high"
+      },
+      "warning_avalanche": {
+        "default": "mdi:image-filter-hdr"
+      },
+      "warning_earthquake": {
+        "default": "mdi:pulse"
+      },
+      "warning_forest_fire": {
+        "default": "mdi:fire-alert"
+      },
+      "warning_flood": {
+        "default": "mdi:home-flood"
+      },
+      "precipitation_next_10m": {
+        "default": "mdi:weather-rainy"
+      },
+      "next_sunrise": {
+        "default": "mdi:weather-sunset-up"
+      },
+      "next_sunset": {
+        "default": "mdi:weather-sunset-down"
+      },
+      "dew_point": {
+        "default": "mdi:thermometer-water"
+      },
+      "wind_cardinal_direction": {
+        "default": "mdi:compass-outline"
+      },
+      "sunshine": {
+        "default": "mdi:weather-sunny"
+      },
+      "snow_new": {
+        "default": "mdi:weather-snowy"
+      },
+      "snow_total": {
+        "default": "mdi:snowflake"
+      },
+      "pollen_alder": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_birch": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_hazel": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_beech": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_ash": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_oak": {
+        "default": "mdi:flower-pollen"
+      },
+      "pollen_grasses": {
+        "default": "mdi:grass"
+      }
+    }
+  },
+  "services": {
+    "get_warnings": {
+      "service": "mdi:alert-outline"
+    },
+    "get_precipitation_forecast": {
+      "service": "mdi:weather-rainy"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+rules:
+  # Bronze (20)
+  action-setup: done
+  appropriate-polling: done
+  brands: done
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: done
+    comment: |
+      Open-source meteoswiss-async library with OIDC PyPI publishing; temporarily pinned to the
+      feat/ha-platinum-v0.2.0 branch until v0.2.0 is published on PyPI.
+  docs-actions: done
+  docs-conditions:
+    status: exempt
+    comment: |
+      No custom automation conditions are registered.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: |
+      No custom automation triggers are registered.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver (10)
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: exempt
+    comment: |
+      No Options Flow is used; location and station changes are handled via the Reconfigure Flow.
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: |
+      Uses public unauthenticated MeteoSwiss App API and Open Government Data (OGD) endpoints.
+  test-coverage: done
+
+  # Gold (21)
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: |
+      Cloud-only public meteorological service; no local network discovery protocol exists.
+  discovery-update-info:
+    status: exempt
+    comment: |
+      Cloud-only public meteorological service; discovery is exempt.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: |
+      Optional weather station, pollen station, and webcam devices are explicitly selected per
+      location through the Config and Reconfigure Flows rather than dynamically discovered.
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices: done
+
+  # Platinum (3)
+  async-dependency: done
+  inject-websession: done
+  strict-typing: done

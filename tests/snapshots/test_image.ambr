@@ -1,0 +1,54 @@
+# serializer version: 1
+# name: test_image_entity_snapshot_and_jpeg_bytes[image.bivio_biv_webcam_preview-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': <ANY>,
+    'device_class': None,
+    'device_id': <ANY>,
+    'disabled_by': None,
+    'domain': 'image',
+    'entity_category': None,
+    'entity_id': 'image.bivio_biv_webcam_preview',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Webcam preview',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Webcam preview',
+    'platform': 'meteoswiss',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'webcam_preview',
+    'unique_id': '800100_webcam_BIV_preview',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_image_entity_snapshot_and_jpeg_bytes[image.bivio_biv_webcam_preview-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <ImageEntityStateAttribute.ACCESS_TOKEN: 'access_token'>: '1234567890abcdef',
+      <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
+      <EntityStateAttribute.ENTITY_PICTURE: 'entity_picture'>: '/api/image_proxy/image.bivio_biv_webcam_preview?token=1234567890abcdef',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Bivio (BIV) Webcam preview',
+    }),
+    'context': <ANY>,
+    'entity_id': 'image.bivio_biv_webcam_preview',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2026-12-28T17:15:00+00:00',
+  })
+# ---
