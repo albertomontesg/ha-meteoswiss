@@ -1,7 +1,10 @@
 # MeteoSwiss for Home Assistant
 
+[![CI](https://github.com/albertomontesg/ha-meteoswiss/actions/workflows/ci.yml/badge.svg)](https://github.com/albertomontesg/ha-meteoswiss/actions/workflows/ci.yml)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![Quality Scale: Platinum](https://img.shields.io/badge/Quality%20Scale-Platinum-e5e4e2.svg)](custom_components/meteoswiss/quality_scale.yaml)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=albertomontesg&repository=ha-meteoswiss&category=integration)
 
 **MeteoSwiss** (`meteoswiss`) is a HACS-compatible Home Assistant custom integration providing hyper-local Swiss weather forecasts, natural-hazard warnings, live automatic weather station observations, official Open Government Data (OGD) hourly pollen measurements, and live MeteoSwiss webcam previews — powered by [`meteoswiss-async`](https://github.com/albertomontesg/meteoswiss-async).
 

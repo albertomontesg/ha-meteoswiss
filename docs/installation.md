@@ -9,12 +9,14 @@
 
 ---
 
-## Installing via HACS (Recommended)
+## Installing via HACS / Home Assistant Marketplace (Recommended)
 
-1. In Home Assistant, open **HACS → Integrations**.
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=albertomontesg&repository=ha-meteoswiss&category=integration)
+
+1. Click the button above — or in Home Assistant open **HACS** (or **Marketplace** on Home Assistant 2026.11+) → **Integrations**.
 2. Click the menu (`⋮`) in the top-right corner and select **Custom repositories**.
 3. Enter `https://github.com/albertomontesg/ha-meteoswiss`, choose category **Integration**, and click **Add**.
-4. Locate **MeteoSwiss** in HACS, click **Download**, and restart Home Assistant.
+4. Locate **MeteoSwiss**, click **Download**, and restart Home Assistant.
 
 ### Manual Installation
 
