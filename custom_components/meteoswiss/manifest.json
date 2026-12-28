@@ -1,6 +1,7 @@
 {
   "domain": "meteoswiss",
   "name": "MeteoSwiss",
+  "categories": ["weather_alerts"],
   "codeowners": ["@albertomontesg"],
   "config_flow": true,
   "documentation": "https://github.com/albertomontesg/ha-meteoswiss",
