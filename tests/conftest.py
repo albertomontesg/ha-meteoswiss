@@ -6,6 +6,7 @@ from collections.abc import Generator
 from typing import Any
 from unittest.mock import AsyncMock, PropertyMock, patch
 
+from meteoswiss_async import Location
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -107,6 +108,13 @@ def mock_meteoswiss_client() -> Generator[AsyncMock]:
         client.get_pollen_stations.return_value = load_pollen_stations()
         client.get_pollen_data.return_value = load_pollen_data(DEFAULT_POLLEN_CODE)
         client.get_webcam_previews.return_value = load_webcam_previews()
+        client.resolve_postal_code.return_value = Location(
+            postal_code="8001",
+            plz=DEFAULT_POSTAL_CODE,
+            name=DEFAULT_NAME,
+            latitude=DEFAULT_LATITUDE,
+            longitude=DEFAULT_LONGITUDE,
+        )
         yield client
 
 

@@ -22,7 +22,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pytest-homeassistant-custom-component syrupy pytest-cov mypy ruff
-          pip install "meteoswiss-async==0.2.0"
+          pip install "meteoswiss-async==1.0.0"
       - name: Ruff lint
         run: ruff check custom_components/meteoswiss tests/ scripts/
       - name: Ruff format check
@@ -43,7 +43,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pytest-homeassistant-custom-component syrupy pytest-cov
-          pip install "meteoswiss-async==0.2.0"
+          pip install "meteoswiss-async==1.0.0"
       - name: Run pytest with coverage
         run: |
           pytest tests/ --cov=custom_components/meteoswiss --cov-report=term-missing --cov-fail-under=95

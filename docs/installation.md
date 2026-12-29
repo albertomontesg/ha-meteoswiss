@@ -35,7 +35,7 @@
 
 | Parameter | Required | Default | Description |
 | :--- | :---: | :--- | :--- |
-| **Swiss postal code (PLZ)** | Yes | — | 4-digit (e.g., `8001`) or 6-digit (`800100`) Swiss postal code. Normalized to a 6-digit PLZ as the unique entry ID to prevent duplicate entries for the same location. |
+| **Swiss postal code (PLZ)** | Yes | Auto-detected from Home coordinates (if in Switzerland) | 4-digit (e.g., `8001`) or 6-digit (`800100`) Swiss postal code. Pre-populated automatically via swisstopo when your Home Assistant coordinates are inside Switzerland, and normalized to a 6-digit PLZ as the unique entry ID to prevent duplicate entries for the same location. |
 | **Name** | No | MeteoSwiss locality name | Friendly name for the location device and config entry (for example, `Home` or `Zürich`). |
 | **Language** | Yes | Home Assistant UI language (`de`/`fr`/`it`/`en`, fallback `en`) | Language used by MeteoSwiss for localized warning bulletins and station metadata. |
 | **Latitude** | Yes | Home Assistant home latitude | Decimal latitude used to calculate distances to nearby weather stations, pollen stations, and webcams. |

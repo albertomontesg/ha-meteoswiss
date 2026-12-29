@@ -10,7 +10,7 @@
   "issue_tracker": "https://github.com/albertomontesg/ha-meteoswiss/issues",
   "quality_scale": "platinum",
   "requirements": [
-    "meteoswiss-async==0.2.0"
+    "meteoswiss-async==1.0.0"
   ],
-  "version": "0.1.1"
+  "version": "0.2.0"
 }

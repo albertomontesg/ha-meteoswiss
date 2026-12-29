@@ -61,10 +61,22 @@ from .const import (
     DOMAIN,
     OPTION_NONE,
     SUPPORTED_LANGUAGES,
+    SWISS_LATITUDE_MAX,
+    SWISS_LATITUDE_MIN,
+    SWISS_LONGITUDE_MAX,
+    SWISS_LONGITUDE_MIN,
     ha_language_to_meteoswiss,
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _is_in_switzerland(latitude: float, longitude: float) -> bool:
+    """Return True if coordinates fall within the approximate Swiss bounding box."""
+    return (
+        SWISS_LATITUDE_MIN <= latitude <= SWISS_LATITUDE_MAX
+        and SWISS_LONGITUDE_MIN <= longitude <= SWISS_LONGITUDE_MAX
+    )
 
 
 def _build_location_schema(
@@ -468,16 +480,44 @@ class MeteoSwissConfigFlow(ConfigFlow, domain=DOMAIN):
         self._latitude = float(user_input[CONF_LATITUDE])
         self._longitude = float(user_input[CONF_LONGITUDE])
 
+    async def _async_resolve_default_postal_code(
+        self,
+        language: str,
+        latitude: float,
+        longitude: float,
+    ) -> str | None:
+        """Resolve a default 4-digit Swiss postal code from home coordinates."""
+        if not _is_in_switzerland(latitude, longitude):
+            return None
+        client = self._create_client(language)
+        try:
+            location = await client.resolve_postal_code(
+                latitude=latitude,
+                longitude=longitude,
+            )
+        except MeteoSwissError as err:
+            _LOGGER.debug(
+                "Could not resolve default postal code for (%s, %s): %s",
+                latitude,
+                longitude,
+                err,
+            )
+            return None
+        return location.postal_code
+
     async def async_step_user(
         self,
         user_input: dict[str, Any] | None = None,
     ) -> ConfigFlowResult:
         """Handle Step 1: postal code, name, language, and coordinates."""
         errors: dict[str, str] = {}
+        default_language = ha_language_to_meteoswiss(self.hass.config.language).value
+        default_latitude = self.hass.config.latitude
+        default_longitude = self.hass.config.longitude
         schema = _build_location_schema(
-            default_language=ha_language_to_meteoswiss(self.hass.config.language).value,
-            default_latitude=self.hass.config.latitude,
-            default_longitude=self.hass.config.longitude,
+            default_language=default_language,
+            default_latitude=default_latitude,
+            default_longitude=default_longitude,
         )
 
         if user_input is not None:
@@ -497,6 +537,16 @@ class MeteoSwissConfigFlow(ConfigFlow, domain=DOMAIN):
                     return await self.async_step_stations()
 
             schema = self.add_suggested_values_to_schema(schema, user_input)
+        elif (
+            suggested_plz := await self._async_resolve_default_postal_code(
+                default_language,
+                default_latitude,
+                default_longitude,
+            )
+        ) is not None:
+            schema = self.add_suggested_values_to_schema(
+                schema, {CONF_POSTAL_CODE: suggested_plz}
+            )
 
         return self.async_show_form(
             step_id="user",

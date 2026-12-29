@@ -75,6 +75,12 @@ SUPPORTED_LANGUAGES: Final[tuple[str, ...]] = (
     Language.EN.value,
 )
 
+# Approximate WGS84 bounding box for Switzerland (avoids reverse-lookup calls abroad).
+SWISS_LATITUDE_MIN: Final = 45.8
+SWISS_LATITUDE_MAX: Final = 47.9
+SWISS_LONGITUDE_MIN: Final = 5.9
+SWISS_LONGITUDE_MAX: Final = 10.6
+
 # Sensor enum option values.
 WARNING_LEVEL_OPTIONS: Final[list[str]] = [
     "none",

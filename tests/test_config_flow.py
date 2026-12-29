@@ -682,3 +682,78 @@ async def test_reconfigure_flow_errors_and_recovery(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
+
+
+def _suggested_postal_code(schema: object) -> str | None:
+    """Extract the suggested value for CONF_POSTAL_CODE from a probatio schema."""
+    schema_map = getattr(schema, "schema", {})
+    for key in schema_map:
+        if getattr(key, "schema", None) == CONF_POSTAL_CODE:
+            description = getattr(key, "description", None)
+            if isinstance(description, dict):
+                suggested = description.get("suggested_value")
+                return str(suggested) if suggested is not None else None
+    return None
+
+
+async def test_user_flow_prepopulates_postal_code_in_switzerland(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+) -> None:
+    """Test Step 1 pre-populates postal_code when Home coordinates are in Switzerland."""
+    hass.config.latitude = DEFAULT_LATITUDE
+    hass.config.longitude = DEFAULT_LONGITUDE
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert _suggested_postal_code(result["data_schema"]) == "8001"
+    mock_meteoswiss_client.resolve_postal_code.assert_awaited_once_with(
+        latitude=DEFAULT_LATITUDE,
+        longitude=DEFAULT_LONGITUDE,
+    )
+
+
+async def test_user_flow_skips_postal_code_lookup_outside_switzerland(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+) -> None:
+    """Test Step 1 skips reverse lookup when Home coordinates are outside Switzerland."""
+    hass.config.latitude = 51.5072
+    hass.config.longitude = -0.1276
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert _suggested_postal_code(result["data_schema"]) is None
+    mock_meteoswiss_client.resolve_postal_code.assert_not_awaited()
+
+
+@pytest.mark.parametrize(
+    "exc",
+    [
+        MeteoSwissNotFoundError("not in CH", status=404),
+        MeteoSwissConnectionError("network error"),
+    ],
+)
+async def test_user_flow_postal_code_lookup_failure_is_non_blocking(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+    exc: MeteoSwissError,
+) -> None:
+    """Test Step 1 still renders cleanly when postal code lookup fails."""
+    hass.config.latitude = DEFAULT_LATITUDE
+    hass.config.longitude = DEFAULT_LONGITUDE
+    mock_meteoswiss_client.resolve_postal_code.side_effect = exc
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert result["errors"] == {}
+    assert _suggested_postal_code(result["data_schema"]) is None

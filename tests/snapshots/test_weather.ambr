@@ -99,7 +99,7 @@
         dict({
           'condition': 'cloudy',
           'datetime': '2026-12-28T12:00:00+00:00',
-          'precipitation': 0.6,
+          'precipitation': 0.1,
           'precipitation_probability': 20,
           'temperature': 6.0,
           'templow': 5.5,
@@ -110,7 +110,7 @@
         dict({
           'condition': 'cloudy',
           'datetime': '2026-12-28T13:00:00+00:00',
-          'precipitation': 1.2,
+          'precipitation': 0.2,
           'precipitation_probability': 20,
           'temperature': 6.3,
           'templow': 5.8,
