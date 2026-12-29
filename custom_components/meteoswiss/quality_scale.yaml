@@ -6,11 +6,7 @@ rules:
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done
-  dependency-transparency:
-    status: done
-    comment: |
-      Open-source meteoswiss-async library with OIDC PyPI publishing; temporarily pinned to the
-      feat/ha-platinum-v0.2.0 branch until v0.2.0 is published on PyPI.
+  dependency-transparency: done
   docs-actions: done
   docs-conditions:
     status: exempt

@@ -1,6 +1,6 @@
 [project]
 name = "ha-meteoswiss"
-version = "0.1.0"
+version = "0.1.1"
 description = "Platinum-grade standalone Home Assistant HACS integration for MeteoSwiss weather, forecasts, warnings, automatic weather stations, pollen, and webcams"
 readme = "README.md"
 requires-python = ">=3.14"
