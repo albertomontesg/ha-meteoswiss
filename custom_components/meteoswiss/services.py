@@ -119,13 +119,13 @@ def async_setup_services(hass: HomeAssistant) -> None:
         points_10m: list[JsonValueType] = [
             {
                 "datetime": (graph.start + timedelta(minutes=10 * idx)).isoformat(),
-                "mean_mm": mean_val,
-                "min_mm": (
+                "mean_mm_h": mean_val,
+                "min_mm_h": (
                     graph.precipitation_min_10m[idx]
                     if idx < len(graph.precipitation_min_10m)
                     else None
                 ),
-                "max_mm": (
+                "max_mm_h": (
                     graph.precipitation_max_10m[idx]
                     if idx < len(graph.precipitation_max_10m)
                     else None
@@ -157,8 +157,10 @@ def async_setup_services(hass: HomeAssistant) -> None:
             "postal_code": entry.data[CONF_POSTAL_CODE],
             "start": graph.start.isoformat(),
             "interval_minutes": 10,
+            "unit": "mm/h",
             "points": points_10m,
             "start_low_resolution": graph.start_low_resolution.isoformat(),
+            "hourly_unit": "mm",
             "hourly_points": hourly_points,
         }
 

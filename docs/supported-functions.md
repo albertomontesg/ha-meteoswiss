@@ -21,7 +21,7 @@ Always created for every configured Swiss postal code (PLZ).
 | `binary_sensor` | `weather_warning` | `safety` | `on` / `off` | — | Yes | — |
 | `sensor` | `highest_warning_level` | `enum` | `none`, `level_1`..`level_5` | — | Yes | — |
 | `sensor` | `active_warnings` | — | count (attrs: active hazards & summary) | `measurement` | Yes | — |
-| `sensor` | `precipitation_next_10m` | `precipitation` | `mm` (attrs: `min_mm`, `max_mm`) | `measurement` | Yes | — |
+| `sensor` | `precipitation_next_10m` | `precipitation_intensity` | `mm/h` (attrs: `min_mm_h`, `max_mm_h`) | `measurement` | Yes | — |
 | `sensor` | `next_sunrise` | `timestamp` | UTC timestamp | — | No | — |
 | `sensor` | `next_sunset` | `timestamp` | UTC timestamp | — | No | — |
 | `sensor` | `weather_last_update` | `timestamp` | UTC timestamp | — | No | `diagnostic` |

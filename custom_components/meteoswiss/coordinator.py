@@ -15,6 +15,7 @@ from meteoswiss_async import (
     MeteoSwissError,
     MeteoSwissInvalidResponseError,
     MeteoSwissNotFoundError,
+    MeteoSwissRateLimitError,
     MeteoSwissTimeoutError,
     PollenData,
     StationInformation,
@@ -66,6 +67,16 @@ def _raise_update_failed(err: MeteoSwissError, resource: str) -> NoReturn:
             translation_domain=DOMAIN,
             translation_key="not_found",
             translation_placeholders={"resource": resource},
+        ) from err
+    if isinstance(err, MeteoSwissRateLimitError):
+        retry_after_label = (
+            str(int(err.retry_after)) if err.retry_after is not None else "60"
+        )
+        raise UpdateFailed(
+            translation_domain=DOMAIN,
+            translation_key="rate_limited",
+            translation_placeholders={"retry_after": retry_after_label},
+            retry_after=err.retry_after,
         ) from err
     if isinstance(err, MeteoSwissApiError):
         raise UpdateFailed(
@@ -192,7 +203,7 @@ class MeteoSwissOptionalResourceCoordinator[DataT](DataUpdateCoordinator[DataT])
 
 
 class MeteoSwissStationCoordinator(
-    MeteoSwissOptionalResourceCoordinator[StationInformation]
+    MeteoSwissOptionalResourceCoordinator[StationInformation | None]
 ):
     """Coordinator polling live 10-minute observations from an automatic station."""
 
@@ -223,7 +234,9 @@ class MeteoSwissStationCoordinator(
         return await self.client.get_station_information(station_code=self.station_code)
 
 
-class MeteoSwissPollenCoordinator(MeteoSwissOptionalResourceCoordinator[PollenData]):
+class MeteoSwissPollenCoordinator(
+    MeteoSwissOptionalResourceCoordinator[PollenData | None]
+):
     """Coordinator polling hourly MeteoSwiss OGD pollen observations."""
 
     def __init__(
@@ -253,7 +266,9 @@ class MeteoSwissPollenCoordinator(MeteoSwissOptionalResourceCoordinator[PollenDa
         return await self.client.get_pollen_data(station_code=self.station_code)
 
 
-class MeteoSwissWebcamCoordinator(MeteoSwissOptionalResourceCoordinator[WebcamPreview]):
+class MeteoSwissWebcamCoordinator(
+    MeteoSwissOptionalResourceCoordinator[WebcamPreview | None]
+):
     """Coordinator polling MeteoSwiss webcam preview thumbnails."""
 
     def __init__(

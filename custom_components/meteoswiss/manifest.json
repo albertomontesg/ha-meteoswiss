@@ -8,9 +8,10 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/albertomontesg/ha-meteoswiss/issues",
+  "loggers": ["meteoswiss_async"],
   "quality_scale": "platinum",
   "requirements": [
     "meteoswiss-async==1.0.0"
   ],
-  "version": "0.2.0"
+  "version": "1.0.0"
 }

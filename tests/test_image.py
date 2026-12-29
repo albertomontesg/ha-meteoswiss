@@ -10,7 +10,7 @@ from http import HTTPStatus
 from unittest.mock import AsyncMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
-from meteoswiss_async import WebcamPreviews
+from meteoswiss_async import MeteoSwissConnectionError, WebcamPreviews
 import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -129,3 +129,35 @@ async def test_image_platform_skipped_when_no_webcam_configured(
         entity_registry, mock_config_entry_minimal.entry_id
     )
     assert entries == []
+
+
+@pytest.mark.freeze_time("2026-12-28T17:15:00+00:00")
+async def test_image_entity_startup_failure_and_recovery(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+    mock_config_entry: MockConfigEntry,
+    hass_client: ClientSessionGenerator,
+) -> None:
+    """Test webcam image entity starts unavailable when initial fetch fails and recovers."""
+    mock_meteoswiss_client.get_webcam_previews.side_effect = MeteoSwissConnectionError(
+        "webcam endpoint offline"
+    )
+    await setup_integration(hass, mock_config_entry)
+
+    state = hass.states.get("image.bivio_biv_webcam_preview")
+    assert state is not None
+    assert state.state == "unavailable"
+
+    mock_meteoswiss_client.get_webcam_previews.side_effect = None
+    webcam_coord = mock_config_entry.runtime_data.webcam_coordinator
+    assert webcam_coord is not None
+    await webcam_coord.async_refresh()
+    await hass.async_block_till_done()
+
+    state = hass.states.get("image.bivio_biv_webcam_preview")
+    assert state is not None
+    assert state.state == "2026-12-28T17:15:00+00:00"
+    client = await hass_client()
+    resp = await client.get(state.attributes["entity_picture"])
+    assert resp.status == HTTPStatus.OK
+    assert await resp.read() == load_webcam_previews().stations[0].preview_image_bytes

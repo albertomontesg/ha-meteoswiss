@@ -65,6 +65,7 @@ from .const import (
     SWISS_LATITUDE_MIN,
     SWISS_LONGITUDE_MAX,
     SWISS_LONGITUDE_MIN,
+    USER_AGENT,
     ha_language_to_meteoswiss,
 )
 
@@ -235,6 +236,7 @@ class MeteoSwissConfigFlow(ConfigFlow, domain=DOMAIN):
         return MeteoSwissClient(
             session=async_get_clientsession(self.hass),
             language=Language(language),
+            user_agent=USER_AGENT,
         )
 
     async def _async_validate_location_and_load_catalogs(
@@ -503,7 +505,9 @@ class MeteoSwissConfigFlow(ConfigFlow, domain=DOMAIN):
                 err,
             )
             return None
-        return location.postal_code
+        if location.plz.endswith("00"):
+            return location.postal_code
+        return location.plz
 
     async def async_step_user(
         self,
@@ -606,7 +610,11 @@ class MeteoSwissConfigFlow(ConfigFlow, domain=DOMAIN):
 
             schema = self.add_suggested_values_to_schema(schema, user_input)
         else:
-            schema = self.add_suggested_values_to_schema(schema, reconfigure_entry.data)
+            suggested = dict(reconfigure_entry.data)
+            stored_plz = str(suggested.get(CONF_POSTAL_CODE, ""))
+            if len(stored_plz) == 6 and stored_plz.endswith("00"):
+                suggested[CONF_POSTAL_CODE] = stored_plz[:4]
+            schema = self.add_suggested_values_to_schema(schema, suggested)
 
         return self.async_show_form(
             step_id="reconfigure",

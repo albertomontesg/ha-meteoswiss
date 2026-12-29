@@ -706,6 +706,9 @@
     'name': None,
     'object_id_base': 'Humidity',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
     'original_icon': None,
@@ -763,7 +766,7 @@
     'object_id_base': 'Precipitation',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 0,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
@@ -822,7 +825,7 @@
     'object_id_base': 'Pressure (sea level, QNH)',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
@@ -881,7 +884,7 @@
     'object_id_base': 'Pressure (standard, QFF)',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
@@ -940,7 +943,7 @@
     'object_id_base': 'Pressure (station, QFE)',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
@@ -1051,7 +1054,7 @@
     'object_id_base': 'Sunshine duration',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 0,
       }),
     }),
     'original_device_class': <SensorDeviceClass.DURATION: 'duration'>,
@@ -1257,6 +1260,9 @@
     'name': None,
     'object_id_base': 'Wind direction',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_DIRECTION: 'wind_direction'>,
     'original_icon': None,
@@ -1314,7 +1320,7 @@
     'object_id_base': 'Wind gust',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
@@ -1373,7 +1379,7 @@
     'object_id_base': 'Wind speed',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
@@ -1536,10 +1542,10 @@
     'object_id_base': 'Precipitation next 10 minutes',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 0,
+        'suggested_display_precision': 1,
       }),
     }),
-    'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
+    'original_device_class': <SensorDeviceClass.PRECIPITATION_INTENSITY: 'precipitation_intensity'>,
     'original_icon': None,
     'original_name': 'Precipitation next 10 minutes',
     'platform': 'meteoswiss',
@@ -1548,19 +1554,19 @@
     'supported_features': 0,
     'translation_key': 'precipitation_next_10m',
     'unique_id': '800100_precipitation_next_10m',
-    'unit_of_measurement': <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+    'unit_of_measurement': <UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR: 'mm/h'>,
   })
 # ---
 # name: test_sensor_full_lowland_klo_and_pollen_snapshot[sensor.zurich_precipitation_next_10_minutes-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
-      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation_intensity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Zürich Precipitation next 10 minutes',
-      'max_mm': 0.3,
-      'min_mm': 0.1,
+      'max_mm_h': 0.3,
+      'min_mm_h': 0.1,
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR: 'mm/h'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.zurich_precipitation_next_10_minutes',
@@ -1596,6 +1602,9 @@
     'name': None,
     'object_id_base': 'Alder pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -1651,6 +1660,9 @@
     'name': None,
     'object_id_base': 'Ash pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -1706,6 +1718,9 @@
     'name': None,
     'object_id_base': 'Beech pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -1761,6 +1776,9 @@
     'name': None,
     'object_id_base': 'Birch pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -1816,6 +1834,9 @@
     'name': None,
     'object_id_base': 'Grass pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -1871,6 +1892,9 @@
     'name': None,
     'object_id_base': 'Hazel pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -1926,6 +1950,9 @@
     'name': None,
     'object_id_base': 'Oak pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -2904,6 +2931,9 @@
     'name': None,
     'object_id_base': 'Humidity',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
     'original_icon': None,
@@ -3020,7 +3050,7 @@
     'object_id_base': 'Precipitation',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 0,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
@@ -3079,7 +3109,7 @@
     'object_id_base': 'Pressure (sea level, QNH)',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
@@ -3138,7 +3168,7 @@
     'object_id_base': 'Pressure (standard, QFF)',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
@@ -3197,7 +3227,7 @@
     'object_id_base': 'Pressure (station, QFE)',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.ATMOSPHERIC_PRESSURE: 'atmospheric_pressure'>,
@@ -3367,7 +3397,7 @@
     'object_id_base': 'Sunshine duration',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 0,
       }),
     }),
     'original_device_class': <SensorDeviceClass.DURATION: 'duration'>,
@@ -3573,6 +3603,9 @@
     'name': None,
     'object_id_base': 'Wind direction',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_DIRECTION: 'wind_direction'>,
     'original_icon': None,
@@ -3630,7 +3663,7 @@
     'object_id_base': 'Wind gust',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
@@ -3689,7 +3722,7 @@
     'object_id_base': 'Wind speed',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 2,
+        'suggested_display_precision': 1,
       }),
     }),
     'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
@@ -4134,10 +4167,10 @@
     'object_id_base': 'Precipitation next 10 minutes',
     'options': dict({
       'sensor': dict({
-        'suggested_display_precision': 0,
+        'suggested_display_precision': 1,
       }),
     }),
-    'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
+    'original_device_class': <SensorDeviceClass.PRECIPITATION_INTENSITY: 'precipitation_intensity'>,
     'original_icon': None,
     'original_name': 'Precipitation next 10 minutes',
     'platform': 'meteoswiss',
@@ -4146,19 +4179,19 @@
     'supported_features': 0,
     'translation_key': 'precipitation_next_10m',
     'unique_id': '800100_precipitation_next_10m',
-    'unit_of_measurement': <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+    'unit_of_measurement': <UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR: 'mm/h'>,
   })
 # ---
 # name: test_sensor_mountain_station_sma_with_snow_snapshot[sensor.zurich_precipitation_next_10_minutes-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.ATTRIBUTION: 'attribution'>: 'Data provided by MeteoSwiss',
-      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation_intensity',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Zürich Precipitation next 10 minutes',
-      'max_mm': 0.3,
-      'min_mm': 0.1,
+      'max_mm_h': 0.3,
+      'min_mm_h': 0.1,
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR: 'mm/h'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.zurich_precipitation_next_10_minutes',
@@ -4194,6 +4227,9 @@
     'name': None,
     'object_id_base': 'Alder pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -4249,6 +4285,9 @@
     'name': None,
     'object_id_base': 'Ash pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -4304,6 +4343,9 @@
     'name': None,
     'object_id_base': 'Beech pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -4359,6 +4401,9 @@
     'name': None,
     'object_id_base': 'Birch pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -4414,6 +4459,9 @@
     'name': None,
     'object_id_base': 'Grass pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -4469,6 +4517,9 @@
     'name': None,
     'object_id_base': 'Hazel pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,
@@ -4524,6 +4575,9 @@
     'name': None,
     'object_id_base': 'Oak pollen',
     'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 0,
+      }),
     }),
     'original_device_class': None,
     'original_icon': None,

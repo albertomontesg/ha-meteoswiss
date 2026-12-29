@@ -1,0 +1,65 @@
+name: Release Verification
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Verify tag matches manifest.json, pyproject.toml, and const.py
+        run: |
+          python - <<'PY'
+          import json, os, re, tomllib
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          expected = tag.removeprefix("v")
+
+          manifest_ver = json.loads(Path("custom_components/meteoswiss/manifest.json").read_text())["version"]
+          pyproject_ver = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          const_text = Path("custom_components/meteoswiss/const.py").read_text()
+          match = re.search(r'^INTEGRATION_VERSION:\s*Final\s*=\s*"([^"]+)"', const_text, re.M)
+          const_ver = match.group(1) if match else None
+
+          assert manifest_ver == expected, f"manifest.json version {manifest_ver!r} != tag {expected!r}"
+          assert pyproject_ver == expected, f"pyproject.toml version {pyproject_ver!r} != tag {expected!r}"
+          assert const_ver == expected, f"const.py INTEGRATION_VERSION {const_ver!r} != tag {expected!r}"
+          print(f"Verified release version {expected} across tag, manifest.json, pyproject.toml, and const.py.")
+          PY
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest-homeassistant-custom-component syrupy pytest-cov mypy ruff
+          pip install "meteoswiss-async==1.0.0"
+      - name: Run full Platinum gates
+        run: |
+          ruff check custom_components/meteoswiss tests/ scripts/
+          ruff format --check custom_components/meteoswiss tests/ scripts/
+          mypy --strict custom_components/meteoswiss
+          python scripts/sync_translations.py --check
+          pytest tests/ --cov=custom_components/meteoswiss --cov-report=term-missing --cov-fail-under=100
+          pytest tests/test_config_flow.py --cov=custom_components.meteoswiss.config_flow --cov-report=term-missing --cov-fail-under=100
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hacs/action@main
+        with:
+          category: integration

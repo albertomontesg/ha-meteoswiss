@@ -16,6 +16,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from .const import CONF_POSTAL_CODE
 from .coordinator import (
@@ -163,7 +164,8 @@ class MeteoSwissWeatherEntity(
 
     @callback
     def _async_forecast_daily(self) -> list[Forecast] | None:
-        """Return the daily forecast in native units."""
+        """Return the daily forecast from today onward in native units."""
+        today = dt_util.now().date()
         return [
             Forecast(
                 datetime=datetime.combine(
@@ -177,11 +179,13 @@ class MeteoSwissWeatherEntity(
                 native_precipitation=day.precipitation,
             )
             for day in self.coordinator.data.forecast
+            if day.day_date >= today
         ]
 
     @callback
     def _async_forecast_hourly(self) -> list[Forecast] | None:
-        """Return the hourly forecast in native units."""
+        """Return the hourly forecast from the current UTC hour onward in native units."""
+        current_hour = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         return [
             Forecast(
                 datetime=hour.datetime.astimezone(UTC).isoformat(),
@@ -199,4 +203,5 @@ class MeteoSwissWeatherEntity(
                 wind_bearing=hour.wind_direction,
             )
             for hour in self.coordinator.data.graph.hourly_forecasts
+            if hour.datetime >= current_hour
         ]

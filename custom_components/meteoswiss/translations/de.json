@@ -375,6 +375,9 @@
     },
     "no_weather_data": {
       "message": "Für diesen MeteoSchweiz-Eintrag sind derzeit keine Wetterdaten verfügbar."
+    },
+    "rate_limited": {
+      "message": "MeteoSchweiz-Anfragelimit erreicht; erneuter Versuch in {retry_after} Sekunden."
     }
   },
   "issues": {

@@ -46,7 +46,7 @@ jobs:
           pip install "meteoswiss-async==1.0.0"
       - name: Run pytest with coverage
         run: |
-          pytest tests/ --cov=custom_components/meteoswiss --cov-report=term-missing --cov-fail-under=95
+          pytest tests/ --cov=custom_components/meteoswiss --cov-report=term-missing --cov-fail-under=100
           pytest tests/test_config_flow.py --cov=custom_components.meteoswiss.config_flow --cov-report=term-missing --cov-fail-under=100
 
   hassfest:

@@ -375,6 +375,9 @@
     },
     "no_weather_data": {
       "message": "Weather data is not currently available for this MeteoSwiss entry."
+    },
+    "rate_limited": {
+      "message": "MeteoSwiss rate limit reached; retrying in {retry_after} seconds."
     }
   },
   "issues": {

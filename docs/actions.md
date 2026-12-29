@@ -73,16 +73,18 @@ response_variable: precipitation_forecast
 postal_code: "800100"
 start: "2026-07-14T12:00:00+00:00"
 interval_minutes: 10
+unit: "mm/h"
 points:
   - datetime: "2026-07-14T12:00:00+00:00"
-    mean_mm: 0.0
-    min_mm: 0.0
-    max_mm: 0.1
+    mean_mm_h: 0.0
+    min_mm_h: 0.0
+    max_mm_h: 0.1
   - datetime: "2026-07-14T12:10:00+00:00"
-    mean_mm: 0.4
-    min_mm: 0.1
-    max_mm: 1.2
+    mean_mm_h: 0.4
+    min_mm_h: 0.1
+    max_mm_h: 1.2
 start_low_resolution: "2026-07-14T12:00:00+00:00"
+hourly_unit: "mm"
 hourly_points:
   - datetime: "2026-07-14T12:00:00+00:00"
     mean_mm: 1.8

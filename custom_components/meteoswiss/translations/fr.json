@@ -375,6 +375,9 @@
     },
     "no_weather_data": {
       "message": "Aucune donnée météorologique n'est actuellement disponible pour cette entrée MétéoSuisse."
+    },
+    "rate_limited": {
+      "message": "Limite de requêtes MétéoSuisse atteinte ; nouvelle tentative dans {retry_after} secondes."
     }
   },
   "issues": {

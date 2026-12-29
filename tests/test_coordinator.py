@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from unittest.mock import AsyncMock
 
 from meteoswiss_async import (
@@ -10,6 +11,7 @@ from meteoswiss_async import (
     MeteoSwissError,
     MeteoSwissInvalidResponseError,
     MeteoSwissNotFoundError,
+    MeteoSwissRateLimitError,
     MeteoSwissTimeoutError,
     WebcamPreviews,
 )
@@ -65,42 +67,63 @@ async def test_weather_coordinator_success(
 
 
 @pytest.mark.parametrize(
-    ("exc", "expected_key", "expected_placeholders"),
+    ("exc", "expected_key", "expected_placeholders", "expected_retry_after"),
     [
         (
             MeteoSwissTimeoutError("request timed out"),
             "timeout",
             {"error": "request timed out"},
+            None,
         ),
         (
             MeteoSwissConnectionError("dns failure"),
             "cannot_connect",
             {"error": "dns failure"},
+            None,
         ),
         (
             MeteoSwissNotFoundError("not found", status=404),
             "not_found",
             {"resource": DEFAULT_POSTAL_CODE},
+            None,
+        ),
+        (
+            MeteoSwissRateLimitError(
+                "too many requests", status=429, retry_after=120.0
+            ),
+            "rate_limited",
+            {"retry_after": "120"},
+            120.0,
+        ),
+        (
+            MeteoSwissRateLimitError("too many requests", status=429, retry_after=None),
+            "rate_limited",
+            {"retry_after": "60"},
+            None,
         ),
         (
             MeteoSwissApiError("server error", status=502),
             "api_error",
             {"status": "502"},
+            None,
         ),
         (
             MeteoSwissApiError("unknown status", status=None),
             "api_error",
             {"status": "unknown"},
+            None,
         ),
         (
             MeteoSwissInvalidResponseError("malformed json"),
             "invalid_response",
             {"error": "malformed json"},
+            None,
         ),
         (
             MeteoSwissError("generic meteoswiss error"),
             "cannot_connect",
             {"error": "generic meteoswiss error"},
+            None,
         ),
     ],
 )
@@ -111,6 +134,7 @@ async def test_weather_coordinator_translated_update_failed(
     exc: MeteoSwissError,
     expected_key: str,
     expected_placeholders: dict[str, str],
+    expected_retry_after: float | None,
 ) -> None:
     """Test MeteoSwissError subtypes translate to UpdateFailed with translations."""
     mock_config_entry.add_to_hass(hass)
@@ -126,6 +150,7 @@ async def test_weather_coordinator_translated_update_failed(
     assert err.translation_domain == DOMAIN
     assert err.translation_key == expected_key
     assert err.translation_placeholders == expected_placeholders
+    assert err.retry_after == expected_retry_after
 
 
 async def test_station_coordinator_404_creates_and_clears_repair_issue(
@@ -249,7 +274,10 @@ async def test_webcam_coordinator_missing_station_creates_and_clears_repair_issu
         "code": DEFAULT_WEBCAM_ID,
     }
 
-    mock_meteoswiss_client.get_webcam_previews.return_value = original_previews
+    other_webcam = replace(original_previews.stations[0], station_id="OTHER")
+    mock_meteoswiss_client.get_webcam_previews.return_value = WebcamPreviews(
+        stations=[other_webcam, *original_previews.stations]
+    )
     await coordinator.async_refresh()
     assert coordinator.last_update_success is True
     assert coordinator.data is not None

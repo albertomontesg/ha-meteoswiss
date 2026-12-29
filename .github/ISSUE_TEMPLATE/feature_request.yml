@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an enhancement or new MeteoSwiss capability
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: Describe the smart-home use case or missing MeteoSwiss data point.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working in Home Assistant.
+    validations:
+      required: true

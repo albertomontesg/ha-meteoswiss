@@ -8,7 +8,7 @@ from datetime import timedelta
 from unittest.mock import AsyncMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
-from meteoswiss_async import PollenData, WarningDetail, WarnType
+from meteoswiss_async import PollenData, WarningDetail, WarningLink, WarnType
 import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -83,8 +83,10 @@ async def test_sensor_full_lowland_klo_and_pollen_snapshot(
     precip_10m = hass.states.get("sensor.zurich_precipitation_next_10_minutes")
     assert precip_10m is not None
     assert precip_10m.state == "0.2"
-    assert precip_10m.attributes["min_mm"] == 0.1
-    assert precip_10m.attributes["max_mm"] == 0.3
+    assert precip_10m.attributes["device_class"] == "precipitation_intensity"
+    assert precip_10m.attributes["unit_of_measurement"] == "mm/h"
+    assert precip_10m.attributes["min_mm_h"] == 0.1
+    assert precip_10m.attributes["max_mm_h"] == 0.3
 
     # Lowland KLO without Snow capability must NOT register snow sensors
     assert hass.states.get("sensor.zurich_kloten_klo_new_snow") is None
@@ -333,3 +335,47 @@ async def test_sensor_precipitation_slot_sun_times_and_empty_pollen_edge_cases(
     precip = hass.states.get("sensor.zurich_precipitation_next_10_minutes")
     assert precip is not None
     assert precip.state == STATE_UNKNOWN
+
+
+@pytest.mark.freeze_time("2026-12-28T12:30:00+00:00")
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_sensor_empty_link_text_and_none_coordinator_data(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Test empty link text skipping and None coordinator data guards."""
+    base_weather = load_weather("plz_detail_avalanche_link_only.json")
+    warning_with_blank_link = replace(
+        base_weather.warnings[0],
+        text=None,
+        links=[
+            WarningLink(text="", url="https://example.invalid/empty"),
+            WarningLink(text="Fallback Bulletin", url="https://example.invalid/ok"),
+        ],
+    )
+    mock_meteoswiss_client.get_weather.return_value = replace(
+        base_weather, warnings=[warning_with_blank_link]
+    )
+
+    await setup_integration(hass, mock_config_entry)
+
+    highest = hass.states.get("sensor.zurich_highest_warning_level")
+    assert highest is not None
+    assert highest.attributes["summary"] == "Fallback Bulletin"
+
+    # Simulate coordinator data cleared while last_update_success remains True
+    station_coord = mock_config_entry.runtime_data.station_coordinator
+    pollen_coord = mock_config_entry.runtime_data.pollen_coordinator
+    assert station_coord is not None
+    assert pollen_coord is not None
+    station_coord.async_set_updated_data(None)  # type: ignore[arg-type]
+    pollen_coord.async_set_updated_data(None)  # type: ignore[arg-type]
+    await hass.async_block_till_done()
+
+    station_temp = hass.states.get("sensor.zurich_kloten_klo_temperature")
+    assert station_temp is not None
+    assert station_temp.state == STATE_UNKNOWN
+    pollen_hazel = hass.states.get("sensor.zurich_pzh_hazel_pollen")
+    assert pollen_hazel is not None
+    assert pollen_hazel.state == STATE_UNKNOWN

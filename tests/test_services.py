@@ -115,6 +115,8 @@ async def test_get_precipitation_forecast(
     assert response is not None
     assert response["postal_code"] == DEFAULT_POSTAL_CODE
     assert response["interval_minutes"] == 10
+    assert response["unit"] == "mm/h"
+    assert response["hourly_unit"] == "mm"
     assert response["start"] == weather.graph.start.isoformat()
     assert (
         response["start_low_resolution"]
@@ -126,12 +128,12 @@ async def test_get_precipitation_forecast(
     assert len(points) == 12
     assert points[0] == {
         "datetime": weather.graph.start.isoformat(),
-        "mean_mm": 0.1,
-        "min_mm": 0.0,
-        "max_mm": 0.2,
+        "mean_mm_h": 0.1,
+        "min_mm_h": 0.0,
+        "max_mm_h": 0.2,
     }
-    assert points[-1]["min_mm"] is None
-    assert points[-1]["max_mm"] is None
+    assert points[-1]["min_mm_h"] is None
+    assert points[-1]["max_mm_h"] is None
 
     hourly = response["hourly_points"]
     assert isinstance(hourly, list)

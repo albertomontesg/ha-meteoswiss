@@ -171,3 +171,32 @@ async def test_weather_get_forecasts_daily_and_hourly_snapshots(
         return_response=True,
     )
     assert hourly == snapshot(name="hourly_forecast")
+    hourly_entries = hourly["weather.zurich"]["forecast"]
+    assert all(
+        entry["datetime"] >= "2026-12-28T17:00:00+00:00" for entry in hourly_entries
+    )
+
+
+@pytest.mark.freeze_time("2026-12-29T10:00:00+00:00")
+async def test_weather_daily_forecast_filters_past_days(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+    mock_config_entry_minimal: MockConfigEntry,
+) -> None:
+    """Test daily forecasts exclude days strictly before today."""
+    await setup_integration(hass, mock_config_entry_minimal)
+
+    daily = await hass.services.async_call(
+        WEATHER_DOMAIN,
+        SERVICE_GET_FORECASTS,
+        {"entity_id": "weather.meteoswiss_8001", "type": "daily"},
+        blocking=True,
+        return_response=True,
+    )
+    assert daily is not None
+    daily_entries = daily["weather.meteoswiss_8001"]["forecast"]
+    assert daily_entries
+    assert all(entry["datetime"] >= "2026-12-29" for entry in daily_entries)
+    assert not any(
+        entry["datetime"].startswith("2026-12-28") for entry in daily_entries
+    )

@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in ha-meteoswiss
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include your redacted Home Assistant diagnostics download (**Settings → Devices & Services → MeteoSwiss → ⋮ → Download diagnostics**) whenever possible.
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "e.g. 2026.12.3"
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: MeteoSwiss integration version
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug logs / Diagnostics
+      description: Enable debug logging on the MeteoSwiss integration card and paste relevant logs or redacted diagnostics JSON here.
+      render: text

@@ -375,6 +375,9 @@
     },
     "no_weather_data": {
       "message": "Nessun dato meteorologico è attualmente disponibile per questa voce MeteoSvizzera."
+    },
+    "rate_limited": {
+      "message": "Limite di richieste MeteoSvizzera raggiunto; nuovo tentativo tra {retry_after} secondi."
     }
   },
   "issues": {

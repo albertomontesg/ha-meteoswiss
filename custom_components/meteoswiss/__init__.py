@@ -26,6 +26,7 @@ from .const import (
     MANUFACTURER,
     METEOSWISS_URL,
     PLATFORMS,
+    USER_AGENT,
 )
 from .coordinator import (
     MeteoSwissConfigEntry,
@@ -88,6 +89,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MeteoSwissConfigEntry) -
     client = MeteoSwissClient(
         session=async_get_clientsession(hass),
         language=language,
+        user_agent=USER_AGENT,
     )
 
     weather_coordinator = MeteoSwissWeatherCoordinator(hass, entry, client, postal_code)
@@ -122,14 +124,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MeteoSwissConfigEntry) -
         optional_coordinators.append(webcam_coordinator)
         active_identifiers.add(webcam_device_identifier(postal_code, webcam_id))
 
-    await weather_coordinator.async_config_entry_first_refresh()
-    if optional_coordinators:
-        await asyncio.gather(
-            *(
-                coordinator.async_config_entry_first_refresh()
-                for coordinator in optional_coordinators
-            )
-        )
+    # Run core weather first-refresh (strict: raises ConfigEntryNotReady on failure)
+    # concurrently with optional resource refreshes (non-blocking: degrade gracefully).
+    await asyncio.gather(
+        weather_coordinator.async_config_entry_first_refresh(),
+        *(coordinator.async_refresh() for coordinator in optional_coordinators),
+    )
 
     device_registry = dr.async_get(hass)
     location_device = device_registry.async_get_or_create(

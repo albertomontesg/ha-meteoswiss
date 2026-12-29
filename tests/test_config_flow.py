@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock
 
 from meteoswiss_async import (
+    Location,
     MeteoSwissApiError,
     MeteoSwissConnectionError,
     MeteoSwissError,
@@ -17,6 +18,7 @@ from meteoswiss_async import (
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.meteoswiss.config_flow import MeteoSwissConfigFlow
 from custom_components.meteoswiss.const import (
     CONF_LANGUAGE,
     CONF_LATITUDE,
@@ -757,3 +759,85 @@ async def test_user_flow_postal_code_lookup_failure_is_non_blocking(
     assert result["step_id"] == "user"
     assert result["errors"] == {}
     assert _suggested_postal_code(result["data_schema"]) is None
+
+
+async def test_user_flow_prepopulates_6digit_plz_for_nonzero_zusziff(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+) -> None:
+    """Test Step 1 preserves full 6-digit PLZ when zusziff is not '00'."""
+    hass.config.latitude = 46.0037
+    hass.config.longitude = 8.9511
+    mock_meteoswiss_client.resolve_postal_code.return_value = Location(
+        postal_code="6900",
+        plz="690002",
+        name="Lugano",
+        latitude=46.0037,
+        longitude=8.9511,
+    )
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert _suggested_postal_code(result["data_schema"]) == "690002"
+
+
+async def test_reconfigure_flow_prepopulates_4digit_and_6digit_postal_codes(
+    hass: HomeAssistant,
+    mock_meteoswiss_client: AsyncMock,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Test reconfigure formats *00 PLZs as 4 digits and keeps non-00 6-digit PLZs."""
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    assert result["type"] is FlowResultType.FORM
+    assert _suggested_postal_code(result["data_schema"]) == "8001"
+
+    entry_6digit = MockConfigEntry(
+        domain=DOMAIN,
+        title="Lugano",
+        unique_id="690002",
+        entry_id="01TESTMETEOSWISS6DIGIT01",
+        data={
+            CONF_POSTAL_CODE: "690002",
+            CONF_NAME: "Lugano",
+            CONF_LANGUAGE: "it",
+            CONF_LATITUDE: 46.0037,
+            CONF_LONGITUDE: 8.9511,
+        },
+    )
+    entry_6digit.add_to_hass(hass)
+    result_6digit = await entry_6digit.start_reconfigure_flow(hass)
+    assert result_6digit["type"] is FlowResultType.FORM
+    assert _suggested_postal_code(result_6digit["data_schema"]) == "690002"
+
+
+def test_build_entry_data_without_cached_catalog_metadata() -> None:
+    """Test _build_entry_data stores codes cleanly even if catalogs are empty."""
+    flow = MeteoSwissConfigFlow()
+    flow._store_location_input(
+        DEFAULT_POSTAL_CODE,
+        {
+            CONF_NAME: DEFAULT_NAME,
+            CONF_LANGUAGE: "en",
+            CONF_LATITUDE: DEFAULT_LATITUDE,
+            CONF_LONGITUDE: DEFAULT_LONGITUDE,
+        },
+    )
+
+    data = flow._build_entry_data(
+        {
+            CONF_STATION_CODE: DEFAULT_STATION_CODE,
+            CONF_POLLEN_STATION_CODE: DEFAULT_POLLEN_CODE,
+            CONF_WEBCAM_STATION_ID: DEFAULT_WEBCAM_ID,
+        }
+    )
+
+    assert data[CONF_STATION_CODE] == DEFAULT_STATION_CODE
+    assert CONF_STATION_NAME not in data
+    assert data[CONF_POLLEN_STATION_CODE] == DEFAULT_POLLEN_CODE
+    assert CONF_POLLEN_STATION_NAME not in data
+    assert data[CONF_WEBCAM_STATION_ID] == DEFAULT_WEBCAM_ID
+    assert CONF_WEBCAM_STATION_NAME not in data

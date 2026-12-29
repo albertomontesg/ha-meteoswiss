@@ -52,6 +52,8 @@ POLLEN_SCAN_INTERVAL: Final = timedelta(minutes=60)
 WEBCAM_SCAN_INTERVAL: Final = timedelta(minutes=15)
 
 # Integration metadata & attribution.
+INTEGRATION_VERSION: Final = "1.0.0"
+USER_AGENT: Final = f"HomeAssistant-MeteoSwiss/{INTEGRATION_VERSION}"
 ATTRIBUTION: Final = "Data provided by MeteoSwiss"
 MANUFACTURER: Final = "MeteoSwiss"
 METEOSWISS_URL: Final = "https://www.meteoswiss.admin.ch"

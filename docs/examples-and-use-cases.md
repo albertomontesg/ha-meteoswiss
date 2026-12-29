@@ -96,7 +96,7 @@ actions:
     data:
       title: "Rain expected in the next 10 minutes"
       message: >-
-        MeteoSwiss forecasts {{ states('sensor.zurich_precipitation_next_10m') }} mm
+        MeteoSwiss forecasts {{ states('sensor.zurich_precipitation_next_10m') }} mm/h
         in the next 10 minutes. Roof window is currently open.
 ```
 

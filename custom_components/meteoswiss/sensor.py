@@ -34,6 +34,7 @@ from homeassistant.const import (
     UnitOfSpeed,
     UnitOfTemperature,
     UnitOfTime,
+    UnitOfVolumetricFlux,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -178,18 +179,18 @@ def _precipitation_next_10m_value(weather: Weather) -> float | None:
 
 
 def _precipitation_next_10m_attrs(weather: Weather) -> dict[str, Any] | None:
-    """Return min/max precipitation bounds for the current 10-minute slot."""
+    """Return min/max precipitation intensity bounds (mm/h) for the current 10-minute slot."""
     slot_index = _current_10m_slot_index(weather.graph)
     if slot_index is None:
         return None
     graph = weather.graph
     return {
-        "min_mm": (
+        "min_mm_h": (
             graph.precipitation_min_10m[slot_index]
             if slot_index < len(graph.precipitation_min_10m)
             else None
         ),
-        "max_mm": (
+        "max_mm_h": (
             graph.precipitation_max_10m[slot_index]
             if slot_index < len(graph.precipitation_max_10m)
             else None
@@ -294,9 +295,10 @@ LOCATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissLocationSensorEntityDescription, .
     MeteoSwissLocationSensorEntityDescription(
         key="precipitation_next_10m",
         translation_key="precipitation_next_10m",
-        device_class=SensorDeviceClass.PRECIPITATION,
-        native_unit_of_measurement=UnitOfPrecipitationDepth.MILLIMETERS,
+        device_class=SensorDeviceClass.PRECIPITATION_INTENSITY,
+        native_unit_of_measurement=UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         value_fn=_precipitation_next_10m_value,
         attrs_fn=_precipitation_next_10m_attrs,
     ),
@@ -332,6 +334,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         required_measurement=StationMeasurement.TEMPERATURE,
         value_fn=lambda data: data.temperature,
     ),
@@ -341,6 +344,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         required_measurement=StationMeasurement.DEW_POINT,
         value_fn=lambda data: data.dew_point,
     ),
@@ -350,6 +354,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.HUMIDITY,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         required_measurement=StationMeasurement.HUMIDITY,
         value_fn=lambda data: data.humidity,
     ),
@@ -359,6 +364,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.WIND_SPEED,
         native_unit_of_measurement=UnitOfSpeed.KILOMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         required_measurement=StationMeasurement.WIND,
         value_fn=lambda data: data.wind_speed,
     ),
@@ -368,6 +374,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.WIND_SPEED,
         native_unit_of_measurement=UnitOfSpeed.KILOMETERS_PER_HOUR,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         required_measurement=StationMeasurement.WIND,
         value_fn=lambda data: data.wind_gust,
     ),
@@ -377,6 +384,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.WIND_DIRECTION,
         native_unit_of_measurement=DEGREE,
         state_class=SensorStateClass.MEASUREMENT_ANGLE,
+        suggested_display_precision=0,
         required_measurement=StationMeasurement.WIND,
         value_fn=lambda data: data.wind_direction,
     ),
@@ -399,6 +407,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.ATMOSPHERIC_PRESSURE,
         native_unit_of_measurement=UnitOfPressure.HPA,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         required_measurement=StationMeasurement.PRESSURE,
         value_fn=lambda data: data.pressure_sea,
     ),
@@ -408,6 +417,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.ATMOSPHERIC_PRESSURE,
         native_unit_of_measurement=UnitOfPressure.HPA,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         entity_registry_enabled_default=False,
         required_measurement=StationMeasurement.PRESSURE,
         value_fn=lambda data: data.pressure_standard,
@@ -418,6 +428,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.ATMOSPHERIC_PRESSURE,
         native_unit_of_measurement=UnitOfPressure.HPA,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         entity_registry_enabled_default=False,
         required_measurement=StationMeasurement.PRESSURE,
         value_fn=lambda data: data.pressure_station,
@@ -428,6 +439,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.PRECIPITATION,
         native_unit_of_measurement=UnitOfPrecipitationDepth.MILLIMETERS,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         required_measurement=StationMeasurement.PRECIPITATION,
         value_fn=lambda data: data.precipitation,
     ),
@@ -437,6 +449,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.DURATION,
         native_unit_of_measurement=UnitOfTime.MINUTES,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         required_measurement=StationMeasurement.SUNSHINE,
         value_fn=lambda data: data.sunshine,
     ),
@@ -446,6 +459,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.IRRADIANCE,
         native_unit_of_measurement=UnitOfIrradiance.WATTS_PER_SQUARE_METER,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         required_measurement=StationMeasurement.GLOBAL_RADIATION,
         value_fn=lambda data: data.global_radiation,
     ),
@@ -455,6 +469,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.DISTANCE,
         native_unit_of_measurement=UnitOfLength.CENTIMETERS,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         required_measurement=StationMeasurement.SNOW,
         value_fn=lambda data: data.snow_new,
     ),
@@ -464,6 +479,7 @@ STATION_SENSOR_DESCRIPTIONS: tuple[MeteoSwissStationSensorEntityDescription, ...
         device_class=SensorDeviceClass.DISTANCE,
         native_unit_of_measurement=UnitOfLength.CENTIMETERS,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         required_measurement=StationMeasurement.SNOW,
         value_fn=lambda data: data.snow_total,
     ),
@@ -485,6 +501,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_alder",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.alder if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -492,6 +509,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_birch",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.birch if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -499,6 +517,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_hazel",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.hazel if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -506,6 +525,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_beech",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.beech if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -513,6 +533,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_ash",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.ash if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -520,6 +541,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_oak",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.oak if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -527,6 +549,7 @@ POLLEN_SENSOR_DESCRIPTIONS: tuple[MeteoSwissPollenSensorEntityDescription, ...] 
         translation_key="pollen_grasses",
         native_unit_of_measurement=POLLEN_UNIT,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
         value_fn=lambda data: data.latest.grasses if data.latest is not None else None,
     ),
     MeteoSwissPollenSensorEntityDescription(
@@ -674,6 +697,8 @@ class MeteoSwissStationSensor(
     @property
     def native_value(self) -> StateType | datetime:
         """Return the current station measurement value."""
+        if self.coordinator.data is None:
+            return None
         return self.entity_description.value_fn(self.coordinator.data)
 
 
@@ -700,4 +725,6 @@ class MeteoSwissPollenSensor(
     @property
     def native_value(self) -> StateType | datetime:
         """Return the latest hourly pollen measurement value."""
+        if self.coordinator.data is None:
+            return None
         return self.entity_description.value_fn(self.coordinator.data)

@@ -66,7 +66,9 @@ class MeteoSwissWebcamImageEntity(
     @callback
     def _update_image_from_coordinator(self) -> None:
         """Cache preview bytes and update image_last_updated only on digest change."""
-        raw_bytes = self.coordinator.data.preview_image_bytes
+        if (preview := self.coordinator.data) is None:
+            return
+        raw_bytes = preview.preview_image_bytes
         digest = hashlib.sha256(raw_bytes).hexdigest()
         self._image_bytes = raw_bytes
         if digest != self._image_digest:
